@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一站，連結全世界｜共融式跨文化便利商店專題入口網</title>
+
+  <style>
+    /* =================================================
+       1. 設計變數（改這裡就能一次換全站配色）
+       ================================================= */
+    :root {
+      --fm-blue: #00A0E9;
+      --fm-blue-dark: #0077B3;
+      --fm-green: #009944;
+      --fm-green-dark: #007533;
+      --fm-forest: #123322;
+      --fm-bg: #F3F6F5;
+      --fm-surface: #FFFFFF;
+      --fm-soft: #EDF5F0;
+      --fm-text: #22302A;
+      --fm-muted: #5A6B62;
+      --fm-border: #D9E4DD;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(18, 51, 34, 0.06);
+    }
+
+    /* =================================================
+       2. 基礎設定
+       ================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "Noto Sans Thai", system-ui, sans-serif;
+      background: var(--fm-bg);
+      color: var(--fm-text);
+      line-height: 1.68;
+    }
+    html[lang="th"] body { line-height: 1.8; }
+    a { color: inherit; text-decoration: none; }
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+    .section { padding: 58px 0; }
+    .section-white {
+      background: var(--fm-surface);
+      border-top: 1px solid var(--fm-border);
+      border-bottom: 1px solid var(--fm-border);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--fm-green);
+    }
+    .section-head h2 {
+      font-size: clamp(1.32rem, 2.2vw, 1.78rem);
+      color: var(--fm-forest);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-head h2 .en-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--fm-blue-dark);
+      letter-spacing: 0.04em;
+    }
+    .section-head p { color: var(--fm-muted); font-size: 0.94rem; }
+
+    /* =================================================
+       3. 校網式頂部工具列＋三色帶＋主導覽列
+       ================================================= */
+    .utility-bar {
+      background: var(--fm-forest);
+      color: #D6E7DC;
+      font-size: 0.82rem;
+    }
+    .utility-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      min-height: 38px;
+      gap: 10px;
+      padding: 5px 0;
+    }
+    .utility-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .utility-links a:hover { color: #FFFFFF; text-decoration: underline; }
+    .lang-open-btn {
+      background: rgba(0, 160, 233, 0.24);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .lang-open-btn:hover { background: var(--fm-blue); }
+    .lang-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .lang-select option { color: #22302A; }
+
+    .fm-stripe {
+      height: 6px;
+      background: linear-gradient(180deg, var(--fm-blue) 0 40%, #FFFFFF 40% 60%, var(--fm-green) 60% 100%);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--fm-border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 28px; border-radius: 5px;
+      border: 1px solid #DDE5E0;
+      background: linear-gradient(180deg, var(--fm-blue) 0 36%, #FFFFFF 36% 62%, var(--fm-green) 62% 100%);
+      flex-shrink: 0;
+    }
+    .brand-text strong { display: block; font-size: 1.04rem; color: var(--fm-forest); line-height: 1.25; }
+    .brand-text small { display: block; font-size: 0.75rem; color: var(--fm-muted); }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--fm-text);
+    }
+    .nav-links a {
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--fm-green); border-bottom-color: var(--fm-green); }
+    .menu-toggle { display: none; font-size: 1.5rem; color: var(--fm-forest); padding: 4px 8px; }
+
+    /* =================================================
+       4. 雙欄主視覺＋快覽數據＋常用入口
+       ================================================= */
+    .hero { padding: 28px 0 22px; }
+    .hero-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 18px; }
+    .hero-banner {
+      background: linear-gradient(130deg, #007EC2 0%, #009944 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 38px 36px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero-tag {
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .hero-banner h1 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.3; }
+    .hero-banner p { font-size: 0.96rem; opacity: 0.94; max-width: 620px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .btn-white, .btn-outline-white {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; transition: 0.2s;
+    }
+    .btn-white { background: #FFFFFF; color: var(--fm-green-dark); }
+    .btn-white:hover { background: #EBF7F0; }
+    .btn-outline-white { border: 1.5px solid rgba(255, 255, 255, 0.8); color: #FFFFFF; }
+    .btn-outline-white:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .hero-summary {
+      background: var(--fm-surface);
+      border: 1px solid var(--fm-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-summary h2 {
+      font-size: 1.04rem; color: var(--fm-forest);
+      padding-bottom: 8px; border-bottom: 1px solid var(--fm-border);
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat-box {
+      background: var(--fm-soft); border-radius: 10px;
+      padding: 12px; border-left: 4px solid var(--fm-green);
+    }
+    .stat-box.blue { background: #EDF7FC; border-left-color: var(--fm-blue); }
+    .stat-box strong { display: block; font-size: 1.32rem; color: var(--fm-forest); line-height: 1.2; }
+    .stat-box span { font-size: 0.78rem; color: var(--fm-muted); }
+    .summary-note { font-size: 0.82rem; color: var(--fm-muted); }
+
+    .quick-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 18px; }
+    .quick-tile {
+      background: var(--fm-surface);
+      border: 1px solid var(--fm-border);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      text-align: center;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .quick-tile:hover { border-color: var(--fm-green); transform: translateY(-2px); }
+    .quick-icon {
+      width: 38px; height: 38px; margin: 0 auto 8px; border-radius: 10px;
+      background: var(--fm-soft); display: grid; place-items: center; font-size: 1.15rem;
+    }
+    .quick-tile strong { display: block; font-size: 0.86rem; color: var(--fm-forest); }
+    .quick-tile small { font-size: 0.74rem; color: var(--fm-muted); }
+
+    /* =================================================
+       5. 共用按鈕、標籤、卡片與表格
+       ================================================= */
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 8px;
+      border: 1px solid var(--fm-border);
+      background: #FFFFFF; color: var(--fm-muted);
+      font-weight: 700; font-size: 0.88rem; transition: 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--fm-green); color: var(--fm-green); }
+    .tab-btn.active { background: var(--fm-green); border-color: var(--fm-green); color: #FFFFFF; }
+
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 700; color: #FFFFFF;
+      background: var(--fm-blue-dark); white-space: nowrap;
+    }
+    .badge.green { background: var(--fm-green); }
+    .badge.teal { background: #0E7C7B; }
+    .badge.navy { background: #2D4A6A; }
+    .badge.orange { background: #C96A1B; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--fm-surface); border: 1px solid var(--fm-border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+
+    .table-box {
+      background: var(--fm-surface); border: 1px solid var(--fm-border);
+      border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.9rem; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid #E7EFEA; }
+    th { background: #EDF5F0; color: var(--fm-forest); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .news-row { cursor: pointer; transition: background 0.15s; }
+    .news-row:hover { background: #F4FBF6; }
+    .news-title-link { font-weight: 700; color: var(--fm-forest); }
+    .news-row:hover .news-title-link { color: var(--fm-green); text-decoration: underline; }
+
+    /* =================================================
+       6. 五大空間導覽 × 彈性店型
+       ================================================= */
+    .zone-stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+    .zone-btn {
+      background: var(--fm-surface); border: 1.5px solid var(--fm-border);
+      border-radius: var(--radius); padding: 14px 10px; text-align: left; transition: 0.2s;
+    }
+    .zone-btn small { display: block; font-size: 0.72rem; font-weight: 700; color: var(--fm-blue-dark); margin-bottom: 2px; }
+    .zone-btn strong { display: block; font-size: 0.92rem; color: var(--fm-forest); }
+    .zone-btn span { display: block; font-size: 0.76rem; color: var(--fm-muted); margin-top: 2px; }
+    .zone-btn.active { border-color: var(--fm-green); background: #ECF8F0; box-shadow: 0 4px 12px rgba(0, 153, 68, 0.12); }
+
+    .panel {
+      background: var(--fm-surface); border: 1px solid var(--fm-border);
+      border-left: 5px solid var(--fm-green); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .panel.blue-accent { border-left-color: var(--fm-blue); }
+    .panel h3 { font-size: 1.18rem; color: var(--fm-forest); margin-bottom: 8px; }
+    .panel ul { padding-left: 20px; margin-top: 10px; font-size: 0.92rem; }
+    .panel li + li { margin-top: 6px; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #EAF4EE; color: var(--fm-forest); font-weight: 600; }
+
+    .module-matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .module-cell { border: 1px solid var(--fm-border); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; background: #FAFCFB; }
+    .module-cell.on { background: #EDF8F1; border-color: #9BD3B0; }
+    .module-cell.opt { background: #EEF7FC; border-color: #9CD0EC; }
+    .module-cell.off { color: #87968E; background: #F4F5F4; }
+    .module-cell strong { display: block; margin-bottom: 2px; }
+
+    /* =================================================
+       7. 多語 POS 結帳螢幕模擬
+       ================================================= */
+    .pos-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+    .pos-catalog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .prod-card {
+      background: var(--fm-surface); border: 1px solid var(--fm-border);
+      border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .prod-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .prod-name { font-weight: 700; color: var(--fm-forest); font-size: 0.94rem; }
+    .prod-sub { font-size: 0.79rem; color: var(--fm-muted); }
+    .prod-price { font-weight: 800; color: var(--fm-green-dark); font-size: 0.96rem; white-space: nowrap; }
+    .diet-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .diet-tag { font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; background: #E8F5EC; color: #1A6337; font-weight: 700; }
+    .diet-tag.sea { background: #E8F4FC; color: #0B5C87; }
+    .prod-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .prod-actions button { flex: 1; padding: 6px 8px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; }
+    .btn-add { background: var(--fm-green); color: #FFFFFF; }
+    .btn-add:hover { background: var(--fm-green-dark); }
+    .btn-info { border: 1px solid var(--fm-border); color: var(--fm-muted); }
+    .btn-info:hover { border-color: var(--fm-blue); color: var(--fm-blue-dark); }
+
+    .pos-terminal {
+      background: #1B2722; color: #E9F2EC; border-radius: 16px; padding: 18px;
+      box-shadow: 0 12px 28px rgba(18, 51, 34, 0.22); border: 3px solid #2D3F37;
+    }
+    .pos-screen-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 12px;
+    }
+    .pos-screen-head strong { font-size: 0.94rem; color: #7AE5A6; }
+    .pos-lang {
+      background: #2C3E36; color: #FFFFFF; border: 1px solid #486357;
+      border-radius: 6px; padding: 4px 8px; font-size: 0.8rem;
+    }
+    .pos-cart-list {
+      min-height: 150px; max-height: 250px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;
+    }
+    .pos-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, 0.06); border-radius: 8px; padding: 9px 10px; font-size: 0.85rem;
+    }
+    .pos-item-name strong { display: block; color: #FFFFFF; }
+    .pos-item-name small { color: #A8C0B3; font-size: 0.76rem; }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .qty-btn {
+      width: 22px; height: 22px; border-radius: 4px;
+      background: rgba(255, 255, 255, 0.16); color: #FFFFFF; font-weight: 700; font-size: 0.85rem;
+    }
+    .pos-total-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 12px 0; border-top: 1px dashed rgba(255, 255, 255, 0.25);
+      font-size: 1.12rem; font-weight: 800; color: #FFFFFF;
+    }
+    .pos-total-row span:last-child { color: #6CE6FF; }
+    .pos-btns { display: flex; gap: 10px; }
+    .pos-btns button { flex: 1; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 0.86rem; }
+    .pos-checkout-btn { background: var(--fm-green); color: #FFFFFF; }
+    .pos-clear-btn { background: rgba(255, 255, 255, 0.12); color: #DCE9E1; }
+    .pos-receipt {
+      display: none; margin-top: 12px; padding: 10px 12px;
+      border-radius: 8px; background: #E8F8EE; color: #134627; font-size: 0.84rem;
+    }
+    .pos-receipt.show { display: block; }
+
+    /* =================================================
+       8. 人物誌、廣告盒、子模組、手風琴、團隊與頁尾
+       ================================================= */
+    .persona-card h3 { margin: 8px 0; color: var(--fm-forest); }
+    .persona-card ul { padding-left: 18px; font-size: 0.91rem; }
+    .persona-card li + li { margin-top: 6px; }
+    .ad-box {
+      margin-top: 18px;
+      background: linear-gradient(120deg, #EAF6FD 0%, #EDF8F1 100%);
+      border: 1px solid #C6DFEE; border-radius: var(--radius); padding: 20px 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    }
+    .module-card { display: flex; flex-direction: column; gap: 8px; }
+    .module-card h3 { color: var(--fm-forest); font-size: 1.1rem; }
+    .module-card .pain-stat { font-size: 0.8rem; font-weight: 700; color: var(--fm-blue-dark); }
+    .module-card p { color: var(--fm-muted); font-size: 0.9rem; }
+    .module-card button { margin-top: auto; width: fit-content; color: var(--fm-green); font-weight: 700; font-size: 0.85rem; padding-top: 6px; }
+
+    .accordion { display: flex; flex-direction: column; gap: 9px; }
+    .acc-item { background: var(--fm-surface); border: 1px solid var(--fm-border); border-radius: 10px; overflow: hidden; }
+    .acc-head {
+      width: 100%; padding: 15px 18px; display: flex; justify-content: space-between;
+      align-items: center; font-weight: 700; color: var(--fm-forest); font-size: 0.94rem; text-align: left;
+    }
+    .acc-head:hover { background: #F6FAF7; }
+    .acc-icon { color: var(--fm-green); font-size: 1.15rem; transition: transform 0.2s; }
+    .acc-body {
+      display: none; padding: 12px 18px 16px; color: var(--fm-muted);
+      font-size: 0.92rem; border-top: 1px solid #EDF3EF;
+    }
+    .acc-item.open .acc-body { display: block; }
+    .acc-item.open .acc-icon { transform: rotate(45deg); }
+
+    .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .member-card { background: var(--fm-surface); border: 1px solid var(--fm-border); border-radius: var(--radius); padding: 18px 12px; text-align: center; }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 8px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--fm-blue), var(--fm-green)); color: #FFFFFF; font-weight: 800; font-size: 1.05rem;
+    }
+    .member-card small { display: block; color: var(--fm-muted); margin-top: 2px; }
+
+    footer { background: var(--fm-forest); color: #D2E3D9; padding: 40px 0 28px; font-size: 0.86rem; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px;
+      padding-bottom: 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 16px;
+    }
+    .footer-grid h4 { color: #FFFFFF; margin-bottom: 8px; font-size: 0.95rem; }
+    .footer-grid ul { list-style: none; }
+    .footer-grid li + li { margin-top: 4px; }
+    .footer-copy { text-align: center; color: #A8C0B2; font-size: 0.8rem; }
+
+    /* =================================================
+       9. 進站語言選擇彈窗 & 詳情彈窗
+       ================================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(12, 32, 22, 0.62);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 250; backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(560px, 100%); background: var(--fm-surface); border-radius: 16px;
+      padding: 26px; position: relative; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal-box.lang-modal { width: min(640px, 100%); border-top: 6px solid var(--fm-green); }
+    .modal-close { position: absolute; top: 12px; right: 16px; font-size: 1.6rem; color: var(--fm-muted); line-height: 1; }
+    .modal-box h3 { margin: 8px 0 6px; color: var(--fm-forest); }
+    .modal-box ul { margin-top: 12px; padding-left: 20px; font-size: 0.92rem; }
+    .modal-box li + li { margin-top: 5px; }
+
+    .lang-welcome-sub {
+      color: var(--fm-muted); font-size: 0.86rem; margin-bottom: 18px; line-height: 1.5;
+    }
+    .lang-card-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .lang-choice {
+      border: 1.5px solid var(--fm-border); border-radius: 12px; padding: 14px 12px;
+      text-align: left; background: #FAFCFB; transition: 0.18s;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .lang-choice:hover { border-color: var(--fm-blue); background: #F0F9FE; transform: translateY(-2px); }
+    .lang-choice.active { border-color: var(--fm-green); background: #ECF8F0; box-shadow: 0 4px 12px rgba(0, 153, 68, 0.14); }
+    .lang-code {
+      display: inline-block; width: fit-content; font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.06em; padding: 2px 7px; border-radius: 5px;
+      background: var(--fm-forest); color: #FFFFFF; margin-bottom: 4px;
+    }
+    .lang-choice.active .lang-code { background: var(--fm-green); }
+    .lang-choice strong { font-size: 1rem; color: var(--fm-forest); }
+    .lang-choice small { font-size: 0.76rem; color: var(--fm-muted); }
+
+    .lang-remember {
+      margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--fm-border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--fm-muted);
+    }
+    .lang-remember label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    /* =================================================
+       10. RWD 響應式斷點
+       ================================================= */
+    @media (max-width: 1020px) {
+      .hero-grid, .pos-layout, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+      .quick-row { grid-template-columns: repeat(3, 1fr); }
+      .zone-stepper, .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .module-matrix { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        background: #FFFFFF; flex-direction: column; padding: 16px 24px;
+        border-bottom: 1px solid var(--fm-border);
+      }
+      .nav-links.nav-open { display: flex; }
+      .grid-2, .pos-catalog, .quick-row, .zone-stepper, .team-grid { grid-template-columns: 1fr; }
+      .lang-card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 440px) {
+      .lang-card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 校網頂部工具列（保留隨時切換語言的入口） -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span data-i18n="utilityTitle">2026 共融未來創新設計競賽專題入口網｜Group 5 我想睡覺</span>
+      <div class="utility-links">
+        <a href="#proposal" data-i18n="navProposal">提案目錄</a>
+        <a href="#team" data-i18n="navTeam">團隊成員</a>
+        <button type="button" class="lang-open-btn" id="openLangModalBtn">🌐 <span data-i18n="langBtnLabel">語言</span></button>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="zh">繁體中文</option>
+          <option value="en">English</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="tl">Tagalog</option>
+          <option value="th">ภาษาไทย</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全家藍白綠三色識別條 -->
+  <div class="fm-stripe"></div>
+
+  <!-- 主導覽列 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong data-i18n="brandTitle">一站，連結全世界</strong>
+          <small data-i18n="brandSub">共融式跨文化便利商店服務創新設計</small>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#news" data-i18n="navNews">學期進度</a></li>
+        <li><a href="#spaces" data-i18n="navSpaces">空間規劃</a></li>
+        <li><a href="#pos-demo" data-i18n="navPos">結帳模擬</a></li>
+        <li><a href="#research" data-i18n="navResearch">研究調查</a></li>
+        <li><a href="#journey" data-i18n="navJourney">顧客旅程</a></li>
+        <li><a href="#modules" data-i18n="navModules">子計畫模組</a></li>
+      </ul>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 雙欄主視覺＋快覽數據 -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-banner">
+            <span class="hero-tag" data-i18n="heroTag">共融未來：跨文化便利商店創新設計競賽</span>
+            <h1 data-i18n="heroH1">重新定義「便利」：從買完就走，到每個人都看得懂的共融生活節點</h1>
+            <p data-i18n="heroDesc">整合我們這學期從 W9 人物誌與訪談、W10 顧客旅程與社群行銷、W11 三大數位服務概念，到 W12 空間規劃與完整競賽企劃書的所有成果。</p>
+            <div class="hero-actions">
+              <a href="#news" class="btn-white" data-i18n="heroBtn1">查看學期紀錄表</a>
+              <a href="#pos-demo" class="btn-outline-white" data-i18n="heroBtn2">結帳模擬</a>
+            </div>
+          </div>
+
+          <aside class="hero-summary">
+            <h2 data-i18n="snapTitle">專題重點數據快覽</h2>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <strong data-i18n="stat1Num">10 位</strong>
+                <span data-i18n="stat1Lbl">元智學生深度訪談</span>
+              </div>
+              <div class="stat-box blue">
+                <strong data-i18n="stat2Num">5 大區</strong>
+                <span data-i18n="stat2Lbl">門市服務空間規劃</span>
+              </div>
+              <div class="stat-box blue">
+                <strong>27.3%</strong>
+                <span data-i18n="stat3Lbl">反映結帳排隊痛點</span>
+              </div>
+              <div class="stat-box">
+                <strong>21.2%</strong>
+                <span data-i18n="stat4Lbl">反映缺貨與標示不清</span>
+              </div>
+            </div>
+            <p class="summary-note" data-i18n="snapNote">主要服務對象：在台外籍移工｜延伸：國際學生、在地學生與社區居民</p>
+          </aside>
+        </div>
+
+        <!-- 校網式常用入口 -->
+        <div class="quick-row">
+          <a href="#news" class="quick-tile"><div class="quick-icon">📋</div><strong data-i18n="q1Title">學期進度</strong><small data-i18n="q1Sub">W9–W12 總表</small></a>
+          <a href="#spaces" class="quick-tile"><div class="quick-icon">🏪</div><strong data-i18n="q2Title">空間規劃</strong><small data-i18n="q2Sub">5 區 × 3 店型</small></a>
+          <a href="#pos-demo" class="quick-tile"><div class="quick-icon">🖥️</div><strong data-i18n="q3Title">結帳模擬</strong><small data-i18n="q3Sub">明細核對模擬</small></a>
+          <a href="#research" class="quick-tile"><div class="quick-icon">👥</div><strong data-i18n="q4Title">人物誌訪談</strong><small data-i18n="q4Sub">2 角色＋10 人表</small></a>
+          <a href="#journey" class="quick-tile"><div class="quick-icon">🧭</div><strong data-i18n="q5Title">顧客旅程</strong><small data-i18n="q5Sub">MAX 五階段</small></a>
+          <a href="#proposal" class="quick-tile"><div class="quick-icon">📄</div><strong data-i18n="q6Title">企劃書目錄</strong><small data-i18n="q6Sub">共 9 章重點</small></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 1：學期公告式進度紀錄表 -->
+    <section id="news" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="newsH2">學期進度與紀錄</span> <span class="en-sub">PROGRESS</span></h2>
+            <p data-i18n="newsSub">比照校網公告列表呈現這學期各週作業與提案，點擊標題可檢視詳細內容。</p>
+          </div>
+        </div>
+        <div class="tab-row" id="newsFilter"></div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 115px;" data-i18n="thWeek">週次／階段</th>
+                <th style="width: 130px;" data-i18n="thCat">分類</th>
+                <th data-i18n="thNewsTitle">項目標題（點擊查看詳情）</th>
+                <th style="width: 160px;" data-i18n="thMeta">對應內容</th>
+              </tr>
+            </thead>
+            <tbody id="newsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 2：五大空間導覽 × 彈性店型 -->
+    <section id="spaces" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="spaceH2">五大空間導覽與彈性店型</span> <span class="en-sub">SPACE PLAN</span></h2>
+            <p data-i18n="spaceSub">以「不大幅改變原有店型、模組化升級」為原則，串聯進店到離店的完整體驗。</p>
+          </div>
+        </div>
+        <div class="zone-stepper" id="zoneStepper"></div>
+        <div class="panel" id="zonePanel"></div>
+        <div style="margin-top: 28px;">
+          <h3 style="margin-bottom: 12px; color: var(--fm-forest); font-size: 1.08rem;" data-i18n="storeH3">彈性店型配置比較（點擊切換）</h3>
+          <div class="tab-row" id="storeTabs"></div>
+          <div class="panel blue-accent" id="storePanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3：多語 POS 結帳明細模擬 -->
+    <section id="pos-demo" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="posH2">結帳模擬</span> <span class="en-sub">FIGURE 3 DEMO</span></h2>
+            <p data-i18n="posSub">呼應企劃書圖二 Culture Market 與圖三雙語結帳螢幕：點擊左側商品卡加入明細，右側可即時切換外語核對（示範用商品與價格）。</p>
+          </div>
+        </div>
+        <div class="tab-row" id="posFilter"></div>
+        <div class="pos-layout">
+          <div class="pos-catalog" id="posCatalog"></div>
+          <div class="pos-terminal">
+            <div class="pos-screen-head">
+              <strong data-i18n="posScreenTitle">POS 多語明細螢幕</strong>
+              <select id="posLangSelect" class="pos-lang" aria-label="POS Language">
+                <option value="zh">繁體中文</option>
+                <option value="en">English</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="tl">Tagalog</option>
+                <option value="th">ภาษาไทย</option>
+              </select>
+            </div>
+            <div class="pos-cart-list" id="posCartBody"></div>
+            <div class="pos-total-row">
+              <span id="posTotalLabel">總計</span>
+              <span id="posTotalAmount">NT$ 0</span>
+            </div>
+            <div class="pos-btns">
+              <button type="button" class="pos-checkout-btn" id="posCheckoutBtn">確認結帳明細</button>
+              <button type="button" class="pos-clear-btn" id="posClearBtn">清空</button>
+            </div>
+            <div class="pos-receipt" id="posReceipt"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 4：W9 人物誌與 10 位元智學生訪談 -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="resH2">W9 人物誌與元智學生訪談</span> <span class="en-sub">USER RESEARCH</span></h2>
+            <p data-i18n="resSub">歸納外籍生與本地生的差異化痛點，作為後續功能與空間設計的依據。</p>
+          </div>
+        </div>
+        <div class="grid-2" id="personaGrid" style="margin-bottom: 22px;"></div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="iCol0">編號</th>
+                <th data-i18n="iCol1">身分</th>
+                <th data-i18n="iCol2">使用頻率</th>
+                <th data-i18n="iCol3">主要需求</th>
+                <th data-i18n="iCol4">多語言</th>
+                <th data-i18n="iCol5">多國商品</th>
+                <th data-i18n="iCol6">希望改善方向</th>
+              </tr>
+            </thead>
+            <tbody id="interviewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 5：W10 顧客旅程與社群行銷 -->
+    <section id="journey" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="jourH2">W10 顧客旅程：MAX 五階段體驗</span> <span class="en-sub">JOURNEY MAP</span></h2>
+            <p data-i18n="jourSub">聚焦年輕都會族群「每週便利追求者」MAX，並延伸 FamiConnect 雙語內容策略。</p>
+          </div>
+        </div>
+        <div class="tab-row" id="journeyTabs"></div>
+        <div class="panel" id="journeyPanel"></div>
+        <div class="ad-box">
+          <div>
+            <span class="badge navy" style="margin-bottom: 6px;" data-i18n="adBadge">行銷企劃延伸</span>
+            <h3 style="color: var(--fm-forest); font-size: 1.05rem;" data-i18n="adTitle">捷運燈箱廣告｜「3 分鐘搞定你的美味高 CP 值午餐！」</h3>
+            <p style="color: var(--fm-muted); font-size: 0.88rem; margin-top: 4px;" data-i18n="adDesc">主打加熱即拿即走（比排餐廳快 15 分鐘）、嚴選食材與超值優惠，搭配 Google Maps 搜尋最近門市與 FamiConnect 標籤 #MyFamiFinds_Global。</p>
+          </div>
+          <span class="chip" data-i18n="adChip">標語：Every Language, Every Need, Everywhere</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 6：W11 子計畫模組 -->
+    <section id="modules" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="modH2">W11 三大數位創新子模組</span> <span class="en-sub">SUB-CONCEPTS</span></h2>
+            <p data-i18n="modSub">將 W11 提出的應用構想作為本專題的三大輔助服務模組，而不取代網站主軸。</p>
+          </div>
+        </div>
+        <div class="grid-3" id="moduleGrid"></div>
+      </div>
+    </section>
+
+    <!-- 區塊 7：競賽企劃書 9 章總覽 -->
+    <section id="proposal" class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="propH2">競賽企劃書 9 章總覽</span> <span class="en-sub">DOCUMENT</span></h2>
+            <p data-i18n="propSub">《一站，連結全世界：共融式跨文化便利商店服務創新設計》章節架構。</p>
+          </div>
+        </div>
+        <div class="accordion" id="chapterList"></div>
+      </div>
+    </section>
+
+    <!-- 區塊 8：團隊介紹 -->
+    <section id="team" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2><span data-i18n="teamH2">團隊成員：我想睡覺（Group 5）</span> <span class="en-sub">MEMBERS</span></h2>
+            <p data-i18n="teamSub">2026 全國大專院校暨高中職競賽「共融未來：跨文化便利商店創新設計競賽」參賽團隊。</p>
+          </div>
+        </div>
+        <div class="team-grid">
+          <div class="member-card"><div class="avatar">洪</div><strong>洪婕恩</strong><small>1141614</small></div>
+          <div class="member-card"><div class="avatar">高</div><strong>高永芯</strong><small>1141639</small></div>
+          <div class="member-card"><div class="avatar">簡</div><strong>簡妍羽</strong><small>1141664</small></div>
+          <div class="member-card"><div class="avatar">温</div><strong>温鈺潔</strong><small>1142014</small></div>
+          <div class="member-card"><div class="avatar">張</div><strong>張芸婕</strong><small>1142050</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 校網式多欄 Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-i18n="ftH1">《一站，連結全世界》專題入口網</h4>
+          <p data-i18n="ftDesc">以全家便利商店為場域發想之跨文化共融服務創新設計成果整理網站。僅供課程與練習展示，POS 商品價格與部分資料為情境模擬。</p>
+        </div>
+        <div>
+          <h4 data-i18n="ftH2">快速導覽</h4>
+          <ul>
+            <li><a href="#news" data-i18n="navNews">學期進度</a></li>
+            <li><a href="#spaces" data-i18n="navSpaces">空間規劃</a></li>
+            <li><a href="#pos-demo" data-i18n="navPos">結帳模擬</a></li>
+            <li><a href="#proposal" data-i18n="navProposal">提案目錄</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="ftH3">主要參考資料</h4>
+          <ul>
+            <li data-i18n="ftRef1">全家 × One-Forty 移工友善服務計畫（2024）</li>
+            <li data-i18n="ftRef2">全家溝通友善墊板 2.0（2026）</li>
+            <li data-i18n="ftRef3">全家 ESG 永續經營：共融友善社會（2026）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-copy" data-i18n="ftCopy">Group 5 我想睡覺｜2026 共融未來：跨文化便利商店創新設計競賽</div>
+    </div>
+  </footer>
+
+  <!-- 進站歡迎語言選擇視窗（一進網頁馬上看到） -->
+  <div class="modal-backdrop open" id="langWelcomeModal" role="dialog" aria-modal="true" aria-labelledby="langWelcomeTitle">
+    <div class="modal-box lang-modal">
+      <button class="modal-close" id="langWelcomeClose" type="button" aria-label="Close">×</button>
+      <span class="badge green">MULTILINGUAL PORTAL · 6 LANGUAGES</span>
+      <h3 id="langWelcomeTitle">選擇您的語言 / Select Your Language</h3>
+      <p class="lang-welcome-sub">Chọn ngôn ngữ · Pilih bahasa · Pumili ng wika · เลือกภาษาของคุณ</p>
+      <div class="lang-card-grid" id="langCardGrid">
+        <button type="button" class="lang-choice active" data-lang-pick="zh">
+          <span class="lang-code">ZH-TW</span>
+          <strong>繁體中文</strong>
+          <small>Traditional Chinese</small>
+        </button>
+        <button type="button" class="lang-choice" data-lang-pick="en">
+          <span class="lang-code">EN</span>
+          <strong>English</strong>
+          <small>英文</small>
+        </button>
+        <button type="button" class="lang-choice" data-lang-pick="vi">
+          <span class="lang-code">VI</span>
+          <strong>Tiếng Việt</strong>
+          <small>Vietnamese · 越南文</small>
+        </button>
+        <button type="button" class="lang-choice" data-lang-pick="id">
+          <span class="lang-code">ID</span>
+          <strong>Bahasa Indonesia</strong>
+          <small>Indonesian · 印尼文</small>
+        </button>
+        <button type="button" class="lang-choice" data-lang-pick="tl">
+          <span class="lang-code">TL</span>
+          <strong>Tagalog</strong>
+          <small>Filipino · 菲律賓文</small>
+        </button>
+        <button type="button" class="lang-choice" data-lang-pick="th">
+          <span class="lang-code">TH</span>
+          <strong>ภาษาไทย</strong>
+          <small>Thai · 泰文</small>
+        </button>
+      </div>
+      <div class="lang-remember">
+        <label>
+          <input type="checkbox" id="rememberLangChk" />
+          <span data-i18n="rememberLang">記住此選擇，下次開啟直接套用</span>
+        </label>
+        <span data-i18n="reopenHint">之後可隨時由頂部工具列重新切換</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 詳情彈窗 -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      <span class="badge green" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" style="color: var(--fm-muted); font-size: 0.93rem;"></p>
+      <ul id="modalPoints"></ul>
+    </div>
+  </div>
+
+  <script>
+    /* =================================================
+       A. 語言索引與共用翻譯函式
+       陣列順序永遠固定：
+       [0:繁體中文, 1:English, 2:Tiếng Việt, 3:Indonesia, 4:Tagalog, 5:ภาษาไทย]
+       ================================================= */
+    const LANGS = ["zh", "en", "vi", "id", "tl", "th"];
+    const HTML_LANG = { zh: "zh-Hant", en: "en", vi: "vi", id: "id", tl: "tl", th: "th" };
+    const LANG_SHORT = { zh: "繁中", en: "EN", vi: "VI", id: "ID", tl: "TL", th: "TH" };
+
+    let currentLang = "zh";
+    let currentNewsFilter = "all";
+    let currentZone = "entrance";
+    let currentStore = "small";
+    let currentPosCat = "all";
+    let currentPosLang = "zh";
+    let currentJourney = "awareness";
+
+    // 核心翻譯函式：傳入 6 語陣列，自動回傳目前語言的文字
+    const tr = (v) => (Array.isArray(v) ? (v[LANGS.indexOf(currentLang)] ?? v[0]) : v);
+    const trBy = (v, lang) => (Array.isArray(v) ? (v[LANGS.indexOf(lang)] ?? v[0]) : v);
+
+    /* =================================================
+       B. 全站靜態 UI 文字字典（[zh, en, vi, id, tl, th]）
+       ================================================= */
+    const UI = {
+      docTitle: [
+        "一站，連結全世界｜共融式跨文化便利商店專題入口網",
+        "One Stop, Connecting the World | Inclusive Store Portal",
+        "Một điểm dừng, kết nối thế giới | Cổng thông tin dự án",
+        "Satu Tempat, Menghubungkan Dunia | Portal Proyek",
+        "Isang Hinto, Nag-uugnay sa Mundo | Portal ng Proyekto",
+        "จุดเดียว เชื่อมต่อทั้งโลก | พอร์ทัลโครงงาน"
+      ],
+      utilityTitle: [
+        "Group 5 我想睡覺",
+        "Group 5 SleepyTeam",
+        "Nhóm 5",
+        "Grup 5",
+        "Group 5",
+        "กลุ่ม 5"
+      ],
+      langBtnLabel: ["語言", "Language", "Ngôn ngữ", "Bahasa", "Wika", "ภาษา"],
+      rememberLang: [
+        "記住此選擇，下次開啟直接套用",
+        "Remember my choice next time",
+        "Ghi nhớ lựa chọn cho lần sau",
+        "Ingat pilihan saya lain kali",
+        "Tandaan ang aking napili",
+        "จำค่าที่เลือกไว้สำหรับครั้งหน้า"
+      ],
+      reopenHint: [
+        "之後可隨時由頂部工具列重新切換",
+        "Switch anytime from the top bar",
+        "Có thể đổi bất cứ lúc nào ở thanh trên",
+        "Bisa diubah kapan saja di bilah atas",
+        "Maaaring baguhin anumang oras sa itaas",
+        "เปลี่ยนได้ตลอดเวลาที่แถบด้านบน"
+      ],
+      brandTitle: [
+        "Group 5 X FamilyMart",
+        "Group 5 X FamilyMart",
+        "Group 5 X FamilyMart",
+        "Group 5 X FamilyMart",
+        "Group 5 X FamilyMart",
+        "Group 5 X FamilyMart"
+      ],
+      brandSub: [
+        "共融式跨文化便利商店服務創新設計",
+        "Inclusive Cross-Cultural Convenience Store",
+        "Thiết kế cửa hàng tiện lợi đa văn hóa",
+        "Desain Toko Serba Ada Lintas Budaya",
+        "Disenyong Inklusibong Convenience Store",
+        "นวัตกรรมร้านสะดวกซื้อข้ามวัฒนธรรม"
+      ],
+      navNews: ["學期進度", "Progress", "Tiến độ", "Progres", "Progreso", "ความคืบหน้า"],
+      navSpaces: ["空間規劃", "Store Zones", "Không gian", "Zona Toko", "Mga Zona", "ผังพื้นที่"],
+      navPos: ["結帳模擬", "Checkout Demo", "Mô phỏng thanh toán", "Simulasi Kasir", "Checkout Demo", "จำลองชำระเงิน"],
+      navResearch: ["研究調查", "Research", "Khảo sát", "Riset", "Pananaliksik", "วิจัย"],
+      navJourney: ["顧客旅程", "Journey", "Hành trình", "Perjalanan", "Paglalakbay", "เส้นทาง"],
+      navModules: ["子計畫模組", "Modules", "Mô-đun", "Modul", "Mga Modyul", "โมดูล"],
+      navProposal: ["提案目錄", "Proposal", "Đề xuất", "Proposal", "Panukala", "ข้อเสนอ"],
+      navTeam: ["團隊成員", "Team", "Nhóm", "Tim", "Koponan", "ทีมงาน"],
+      heroTag: [
+        "共融未來：跨文化便利商店創新設計競賽",
+        "Inclusive Futures: Cross-Cultural Store Design Competition",
+        "Cuộc thi Thiết kế Cửa hàng Tiện lợi Đa văn hóa 2026",
+        "Kompetisi Desain Toko Serba Ada Lintas Budaya 2026",
+        "Inclusive Futures: Cross-Cultural Store Competition",
+        "การแข่งขันออกแบบร้านสะดวกซื้อข้ามวัฒนธรรม 2026"
+      ],
+      heroH1: [
+        "重新定義「便利」：從買完就走，到每個人都看得懂的共融生活節點",
+        "Redefining Convenience into an Inclusive Hub Everyone Understands",
+        "Định nghĩa lại “tiện lợi”: Điểm kết nối hòa nhập cho mọi người",
+        "Mendefinisikan Ulang “Praktis” Menjadi Ruang Inklusif untuk Semua",
+        "Bagong Kahulugan ng “Convenience” para sa Lahat ng Kultura",
+        "นิยามใหม่ของ “ความสะดวก”: พื้นที่ร่วมกันที่ทุกคนเข้าใจได้"
+      ],
+      heroDesc: [
+        "整合我們這學期從 W9 人物誌與訪談、W10 顧客旅程與社群行銷、W11 三大數位服務概念，到 W12 空間規劃與完整競賽企劃書的所有成果。",
+        "A complete portal covering our semester work: W9 interviews, W10 customer journey, W11 digital modules, W12 store zoning, and the full 9-chapter proposal.",
+        "Tổng hợp toàn bộ thành quả học kỳ từ W9 phỏng vấn, W10 hành trình khách hàng, W11 ý tưởng số, W12 không gian đến đề xuất 9 chương.",
+        "Portal lengkap hasil semester kami: riset W9, perjalanan pelanggan W10, konsep digital W11, tata ruang W12, hingga proposal 9 bab.",
+        "Buong portal ng aming gawain ngayong semestre: W9 panayam, W10 customer journey, W11 digital modules, W12 store zones, at 9-kabanatang panukala.",
+        "รวบรวมผลงานตลอดภาคเรียน ตั้งแต่การสัมภาษณ์ W9 เส้นทางลูกค้า W10 แนวคิดดิจิทัล W11 ผังพื้นที่ W12 และข้อเสนอ 9 บท"
+      ],
+      heroBtn1: ["查看學期紀錄表", "View Semester Log", "Xem tiến độ học kỳ", "Lihat Log Semester", "Tingnan ang Log", "ดูบันทึกภาคเรียน"],
+      heroBtn2: ["結帳模擬", "Checkout Demo", "Mô phỏng thanh toán", "Simulasi Kasir", "Checkout Demo", "จำลองชำระเงิน"],
+      snapTitle: ["專題重點數據快覽", "Project Snapshot", "Số liệu nổi bật", "Ringkasan Data", "Buod ng Datos", "สรุปข้อมูลสำคัญ"],
+      stat1Num: ["10 位", "10", "10", "10", "10", "10 คน"],
+      stat1Lbl: ["元智學生深度訪談", "YZU Student Interviews", "Sinh viên YZU phỏng vấn", "Wawancara Mahasiswa YZU", "Panayam sa Estudyante", "สัมภาษณ์นักศึกษา YZU"],
+      stat2Num: ["5 大區", "5 Zones", "5 Khu", "5 Zona", "5 Zona", "5 โซน"],
+      stat2Lbl: ["門市服務空間規劃", "Modular Store Zones", "Phân khu cửa hàng", "Tata Ruang Toko", "Mga Espasyo sa Tindahan", "พื้นที่บริการในร้าน"],
+      stat3Lbl: ["反映結帳排隊痛點", "Checkout Wait Issue", "Chờ thanh toán lâu", "Antrean Kasir Lama", "Matagal na Pila sa Bayad", "ปัญหารอคิวชำระเงิน"],
+      stat4Lbl: ["反映缺貨與標示不清", "Stock & Label Issue", "Hết hàng / thiếu nhãn", "Stok Kosong / Label", "Kulang na Stock / Label", "สินค้าหมด / ฉลากไม่ชัด"],
+      snapNote: [
+        "主要服務對象：在台外籍移工｜延伸：國際學生、在地學生與社區居民",
+        "Primary: Migrant workers in Taiwan | Extended: International & local students",
+        "Chính: Lao động nhập cư | Mở rộng: Sinh viên quốc tế & địa phương",
+        "Utama: Pekerja migran | Perluasan: Mahasiswa asing & lokal",
+        "Pangunahin: Migrant workers | Kasama: Dayuhan at lokal na estudyante",
+        "กลุ่มหลัก: แรงงานต่างชาติในไต้หวัน | ขยายสู่: นักศึกษาต่างชาติและคนในพื้นที่"
+      ],
+      q1Title: ["學期進度", "Progress", "Tiến độ", "Progres", "Progreso", "ความคืบหน้า"],
+      q1Sub: ["W9–W12 總表", "W9–W12 Log", "Tổng hợp W9–W12", "Log W9–W12", "Buod W9–W12", "สรุป W9–W12"],
+      q2Title: ["空間規劃", "Store Zones", "Không gian", "Zona Toko", "Mga Zona", "ผังพื้นที่"],
+      q2Sub: ["5 區 × 3 店型", "5 Zones × 3 Sizes", "5 khu × 3 mô hình", "5 zona × 3 tipe", "5 zona × 3 laki", "5 โซน × 3 ขนาด"],
+      q3Title: ["結帳模擬", "Checkout Demo", "Mô phỏng thanh toán", "Simulasi Kasir", "Checkout Demo", "จำลองชำระเงิน"],
+      q3Sub: ["明細核對模擬", "Receipt Preview", "Kiểm tra hóa đơn", "Cek Struk", "Suriin ang Resibo", "ตรวจสอบใบเสร็จ"],
+      q4Title: ["人物誌訪談", "Interviews", "Phỏng vấn", "Wawancara", "Panayam", "สัมภาษณ์"],
+      q4Sub: ["2 角色＋10 人表", "2 Personas + 10", "2 hồ sơ + 10 mẫu", "2 persona + 10", "2 persona + 10", "2 โปรไฟล์ + 10"],
+      q5Title: ["顧客旅程", "Journey", "Hành trình", "Perjalanan", "Paglalakbay", "เส้นทาง"],
+      q5Sub: ["MAX 五階段", "5 Stages (MAX)", "5 giai đoạn MAX", "5 tahap MAX", "5 yugto ng MAX", "5 ขั้นตอน MAX"],
+      q6Title: ["企劃書目錄", "Proposal", "Đề xuất", "Proposal", "Panukala", "ข้อเสนอ"],
+      q6Sub: ["共 9 章重點", "9 Chapters", "9 chương", "9 bab", "9 kabanata", "9 บทสำคัญ"],
+      newsH2: ["學期進度", "Semester Log", "Tiến độ & Thông báo", "Log & Pembaruan", "Talaan ng Gawain", "บันทึกความคืบหน้า"],
+      newsSub: [
+        "比照校網公告列表呈現這學期各週作業與提案，點擊標題可檢視詳細內容。",
+        "Weekly coursework and proposals in a portal list—click any row for details.",
+        "Danh sách bài tập và đề xuất theo tuần; nhấn vào hàng để xem chi tiết.",
+        "Daftar tugas mingguan bergaya portal; klik baris untuk melihat detail.",
+        "Listahan ng gawain bawat linggo; pindutin ang row para sa detalye.",
+        "รายการงานประจำสัปดาห์แบบพอร์ทัล คลิกที่แถวเพื่อดูรายละเอียด"
+      ],
+      thWeek: ["週次／階段", "Week / Stage", "Tuần / Giai đoạn", "Minggu / Tahap", "Linggo / Yugto", "สัปดาห์ / ขั้น"],
+      thCat: ["分類", "Category", "Phân loại", "Kategori", "Kategorya", "หมวดหมู่"],
+      thNewsTitle: ["項目標題（點擊查看詳情）", "Title (Click for details)", "Tiêu đề (Nhấn xem chi tiết)", "Judul (Klik untuk detail)", "Pamagat (I-click para makita)", "หัวข้อ (คลิกดูรายละเอียด)"],
+      thMeta: ["對應內容", "Source", "Nguồn", "Sumber", "Pinagmulan", "แหล่งที่มา"],
+      spaceH2: ["五大空間導覽與彈性店型", "Store Zones & Formats", "5 Không gian & Mô hình", "5 Zona & Tipe Toko", "5 Zona at Uri ng Tindahan", "5 โซนพื้นที่และรูปแบบร้าน"],
+      spaceSub: [
+        "以「不大幅改變原有店型、模組化升級」為原則，串聯進店到離店的完整體驗。",
+        "Modular upgrades built on existing store layouts from entrance to checkout.",
+        "Nâng cấp theo mô-đun trên nền cửa hàng sẵn có từ lúc vào đến khi rời đi.",
+        "Peningkatan modular pada toko yang ada dari pintu masuk hingga kasir.",
+        "Modular na pag-upgrade sa umiiral na tindahan mula pagpasok hanggang pagbayad.",
+        "อัปเกรดแบบโมดูลบนร้านเดิม เชื่อมประสบการณ์ตั้งแต่เข้าร้านจนออกจากร้าน"
+      ],
+      painLabel: ["解決痛點：", "Solves: ", "Giải quyết: ", "Solusi untuk: ", "Solusyon sa: ", "แก้ปัญหา: "],
+      storeH3: ["彈性店型配置比較（點擊切換）", "Modular Store Formats (Click to switch)", "So sánh 3 mô hình cửa hàng", "Perbandingan Tipe Toko", "Mga Uri ng Tindahan", "เปรียบเทียบรูปแบบร้าน (คลิกสลับ)"],
+      posH2: ["結帳模擬", "Checkout Demo", "Mô phỏng thanh toán", "Simulasi Kasir", "Checkout Demo", "จำลองชำระเงิน"],
+      posSub: [
+        "呼應企劃書圖二 Culture Market 與圖三雙語結帳螢幕：點擊左側商品卡加入明細，右側可即時切換外語核對（示範用商品與價格）。",
+        "Inspired by Figures 2 & 3: add items on the left and switch languages on thescreen to verify totals (demo items & prices).",
+        "Theo Hình 2 & 3 của đề xuất: chọn sản phẩm bên trái, đổi ngôn ngữ bên phải để kiểm tra hóa đơn (giá minh họa).",
+        "Mengacu pada Gambar 2 & 3: tambahkan barang di kiri dan ganti bahasa struk di kanan (harga simulasi).",
+        "Batay sa Figure 2 at 3: magdagdag ng item sa kaliwa at palitan ang wika sa kanan (halimbawang presyo).",
+        "อ้างอิงภาพที่ 2 และ 3: กดเพิ่มสินค้าทางซ้าย และสลับภาษาเพื่อตรวจยอดทางขวา (ราคาจำลอง)"
+      ],
+      posScreenTitle: ["明細螢幕", "Multilingual Screen", "Màn hình  đa ngữ", "Layar  Multibahasa", "Multilingual  Screen", "หน้าจอ  หลายภาษา"],
+      btnInfo: ["成分說明", "Ingredients", "Thành phần", "Bahan", "Sangkap", "ส่วนผสม"],
+      btnAdd: ["＋ 加入結帳", "＋ Add", "＋ Thêm", "＋ Tambah", "＋ Idagdag", "＋ เพิ่ม"],
+      resH2: ["W9 人物誌與元智學生訪談", "W9 Personas & Interviews", "W9 Hồ sơ & Phỏng vấn", "W9 Persona & Wawancara", "W9 Personas at Panayam", "W9 โปรไฟล์ผู้ใช้และบทสัมภาษณ์"],
+      resSub: [
+        "歸納外籍生與本地生的差異化痛點，作為後續功能與空間設計的依據。",
+        "Distinct needs of international and local students guiding our design.",
+        "Tổng hợp nhu cầu khác biệt của sinh viên quốc tế và địa phương.",
+        "Kebutuhan berbeda mahasiswa asing dan lokal sebagai dasar desain.",
+        "Magkaibang pangangailangan ng dayuhan at lokal na estudyante.",
+        "สรุปความต้องการที่ต่างกันของนักศึกษาต่างชาติและคนในพื้นที่"
+      ],
+      iCol0: ["編號", "ID", "Mã", "No", "ID", "รหัส"],
+      iCol1: ["身分", "Identity", "Đối tượng", "Profil", "Pagkakakilanlan", "สถานะ"],
+      iCol2: ["使用頻率", "Frequency", "Tần suất", "Frekuensi", "Dalas", "ความถี่"],
+      iCol3: ["主要需求", "Main Needs", "Nhu cầu chính", "Kebutuhan", "Pangangailangan", "ความต้องการหลัก"],
+      iCol4: ["多語言", "Multilingual", "Đa ngôn ngữ", "Multibahasa", "Maraming Wika", "หลายภาษา"],
+      iCol5: ["多國商品", "Global Goods", "Hàng ngoại", "Produk Asing", "Banyagang Produkto", "สินค้านานาชาติ"],
+      iCol6: ["希望改善方向", "Desired Improvements", "Mong muốn cải thiện", "Harapan Perbaikan", "Nais na Pagbutihin", "สิ่งที่อยากให้ปรับปรุง"],
+      jourH2: ["W10 顧客旅程：MAX 五階段體驗", "W10 Customer Journey: MAX", "W10 Hành trình khách hàng MAX", "W10 Perjalanan Pelanggan MAX", "W10 Customer Journey: MAX", "W10 เส้นทางลูกค้า MAX"],
+      jourSub: [
+        "聚焦年輕都會族群「每週便利追求者」MAX，並延伸 FamiConnect 雙語內容策略。",
+        "Following MAX the Weekly Convenience Chaser plus our FamiConnect content plan.",
+        "Phân tích hành trình 5 bước của MAX kết hợp chiến lược FamiConnect.",
+        "Memetakan 5 tahap MAX bersama strategi konten FamiConnect.",
+        "Limang yugto ni MAX kasama ang estratehiyang FamiConnect.",
+        "วิเคราะห์ 5 ขั้นตอนของ MAX ร่วมกับแผนคอนเทนต์ FamiConnect"
+      ],
+      adBadge: ["行銷企劃延伸", "Campaign Extension", "Chiến dịch mở rộng", "Perluasan Kampanye", "Ekstensyon ng Kampanya", "ต่อยอดแคมเปญ"],
+      adTitle: [
+        "捷運燈箱廣告｜「3 分鐘搞定你的美味高 CP 值午餐！」",
+        "MRT Lightbox Ad | “Your Tasty, Value-Packed Lunch in 3 Minutes!”",
+        "Quảng cáo tàu điện | “Bữa trưa ngon, tiết kiệm trong 3 phút!”",
+        "Iklan MRT | “Makan Siang Lezat & Hemat dalam 3 Menit!”",
+        "MRT Ad | “Masarap at Sulit na Tanghalian sa Loob ng 3 Minuto!”",
+        "โฆษณา MRT | “มื้อกลางวันอร่อยคุ้มใน 3 นาที!”"
+      ],
+      adDesc: [
+        "主打加熱即拿即走（比排餐廳快 15 分鐘）、嚴選食材與超值優惠，搭配 Google Maps 搜尋最近門市與 FamiConnect 標籤 #MyFamiFinds_Global。",
+        "Heat-and-go convenience (15 mins faster than queuing), paired with Google Maps store finder and #MyFamiFinds_Global.",
+        "Tiện lợi mang đi (nhanh hơn xếp hàng 15 phút), kết hợp Google Maps và hashtag #MyFamiFinds_Global.",
+        "Siap santap (15 menit lebih cepat dari antre), terhubung Google Maps & #MyFamiFinds_Global.",
+        "Mabilis kunin (15 minutong mas mabilis), may Google Maps finder at #MyFamiFinds_Global.",
+        "อุ่นพร้อมหยิบไปได้เลย (เร็วกว่าต่อคิว 15 นาที) พร้อม Google Maps และแท็ก #MyFamiFinds_Global"
+      ],
+      adChip: [
+        "標語：Every Language, Every Need, Everywhere",
+        "Slogan: Every Language, Every Need, Everywhere",
+        "Khẩu hiệu: Every Language, Every Need, Everywhere",
+        "Slogan: Every Language, Every Need, Everywhere",
+        "Slogan: Every Language, Every Need, Everywhere",
+        "สโลแกน: Every Language, Every Need, Everywhere"
+      ],
+      modH2: ["W11 三大數位創新子模組", "W11 Digital Sub-Modules", "W11 Ba mô-đun số hỗ trợ", "W11 Tiga Modul Digital", "W11 Tatlong Digital Module", "W11 สามโมดูลดิจิทัลเสริม"],
+      modSub: [
+        "將 W11 提出的應用構想作為本專題的三大輔助服務模組，而不取代網站主軸。",
+        "Our three W11 digital concepts positioned as supporting modules of this project.",
+        "Ba ý tưởng ứng dụng W11 đóng vai trò mô-đun bổ trợ trong toàn bộ đề án.",
+        "Tiga konsep aplikasi W11 sebagai modul pendukung utama proyek.",
+        "Tatlong konseptong digital ng W11 bilang suportang modyul ng proyekto.",
+        "สามแนวคิดแอปจาก W11 ในฐานะโมดูลเสริมของโครงงาน"
+      ],
+      propH2: ["競賽企劃書 9 章總覽", "Proposal Chapters (1–9)", "Tổng quan 9 chương đề xuất", "Ringkasan 9 Bab Proposal", "Buod ng 9 Kabanata", "สรุปข้อเสนอทั้ง 9 บท"],
+      propSub: [
+        "《一站，連結全世界：共融式跨文化便利商店服務創新設計》章節架構。",
+        "Structure of One Stop, Connecting the World (Chapters 1–9).",
+        "Cấu trúc tài liệu đề xuất dự thi (Chương 1–9).",
+        "Struktur dokumen proposal kompetisi (Bab 1–9).",
+        "Balangkas ng proposal sa kompetisyon (Kabanata 1–9).",
+        "โครงสร้างเอกสารข้อเสนอประกวด (บทที่ 1–9)"
+      ],
+      teamH2: ["團隊成員：我想睡覺（Group 5）", "Team: SleepyTeam (Group 5)", "Thành viên: Nhóm 5 (SleepyTeam)", "Anggota Tim: Grup 5 (SleepyTeam)", "Mga Miyembro: Group 5 (SleepyTeam)", "สมาชิกทีม: กลุ่ม 5 (SleepyTeam)"],
+      teamSub: [
+        "2026 全國大專院校暨高中職競賽「共融未來：跨文化便利商店創新設計競賽」參賽團隊。",
+        "2026 Inclusive Futures: Cross-Cultural Convenience Store Innovation Design Competition team.",
+        "Đội thi Cuộc thi Thiết kế Sáng tạo Cửa hàng Tiện lợi Đa văn hóa 2026.",
+        "Tim peserta Kompetisi Desain Toko Serba Ada Lintas Budaya 2026.",
+        "Koponan para sa 2026 Inclusive Futures Competition.",
+        "ทีมผู้เข้าแข่งขันนวัตกรรมร้านสะดวกซื้อข้ามวัฒนธรรม 2026"
+      ],
+      ftH1: ["《一站，連結全世界》專題入口網", "One Stop, Connecting the World", "Cổng thông tin đề án", "Portal Proyek Inklusif", "Portal ng Proyekto", "พอร์ทัลโครงงาน"],
+      ftDesc: [
+        "以全家便利商店為場域發想之跨文化共融服務創新設計成果整理網站。僅供課程與練習展示，POS 商品價格與部分資料為情境模擬。",
+        "A coursework showcase inspired by FamilyMart.  demo items and prices are illustrative only.",
+        "Trang tổng hợp đồ án học tập lấy bối cảnh FamilyMart. Giá  chỉ mang tính minh họa.",
+        "Situs portofolio mata kuliah bertema FamilyMart. Harga demo  hanya simulasi.",
+        "Website ng proyekto sa klase batay sa FamilyMart. Halimbawa lamang ang presyo ng .",
+        "เว็บไซต์สรุปผลงานรายวิชาโดยใช้แนวคิดจาก FamilyMart ราคาในระบบ เป็นข้อมูลจำลอง"
+      ],
+      ftH2: ["快速導覽", "Quick Links", "Liên kết nhanh", "Tautan Cepat", "Mabilisang Link", "ลิงก์ด่วน"],
+      ftH3: ["主要參考資料", "Key References", "Tài liệu tham khảo", "Referensi Utama", "Mga Sanggunian", "เอกสารอ้างอิงหลัก"],
+      ftRef1: ["全家 × One-Forty 移工友善服務計畫（2024）", "FamilyMart × One-Forty Initiative (2024)", "FamilyMart × One-Forty (2024)", "Program FamilyMart × One-Forty (2024)", "FamilyMart × One-Forty (2024)", "โครงการ FamilyMart × One-Forty (2024)"],
+      ftRef2: ["全家溝通友善墊板 2.0（2026）", "FamilyMart Communication Board 2.0 (2026)", "Bảng giao tiếp thân thiện 2.0 (2026)", "Papan Komunikasi Ramah 2.0 (2026)", "Communication Board 2.0 (2026)", "แผ่นสื่อสารเพื่อความเป็นมิตร 2.0 (2026)"],
+      ftRef3: ["全家 ESG 永續經營：共融友善社會（2026）", "FamilyMart ESG: Inclusive Society (2026)", "FamilyMart ESG: Xã hội hòa nhập (2026)", "FamilyMart ESG: Masyarakat Inklusif (2026)", "FamilyMart ESG: Inklusibong Lipunan (2026)", "FamilyMart ESG: สังคมแห่งการอยู่ร่วมกัน (2026)"],
+      ftCopy: [
+        "Group 5 我想睡覺｜2026 共融未來：跨文化便利商店創新設計競賽",
+        "Group 5 SleepyTeam | 2026 Inclusive Futures Competition",
+        "Nhóm 5 SleepyTeam | Cuộc thi Tương lai Hòa nhập 2026",
+        "Grup 5 SleepyTeam | Kompetisi Masa Depan Inklusif 2026",
+        "Group 5 SleepyTeam | 2026 Inclusive Futures Competition",
+        "กลุ่ม 5 SleepyTeam | การแข่งขัน Inclusive Futures 2026"
+      ],
+      yes: ["是", "Yes", "Có", "Ya", "Oo", "ใช่"],
+      no: ["否", "No", "Không", "Tidak", "Hindi", "ไม่"],
+      infoModalTag: [
+        "Culture Market｜成分與飲食提示",
+        "Culture Market | Ingredients & Diet",
+        "Culture Market | Thành phần & ăn uống",
+        "Culture Market | Bahan & Diet",
+        "Culture Market | Sangkap at Diyeta",
+        "Culture Market | ส่วนผสมและข้อจำกัดอาหาร"
+      ]
+    };
+
+    /* =================================================
+       C. 動態資料（全部含 6 語系陣列）
+       ================================================= */
+    const newsFilters = [
+      { id: "all", lbl: ["全部", "All", "Tất cả", "Semua", "Lahat", "ทั้งหมด"] },
+      { id: "research", lbl: ["W9 調查", "W9 Research", "W9 Khảo sát", "W9 Riset", "W9 Panayam", "W9 วิจัย"] },
+      { id: "marketing", lbl: ["W10 行銷", "W10 Journey", "W10 Hành trình", "W10 Perjalanan", "W10 Journey", "W10 การตลาด"] },
+      { id: "innovation", lbl: ["W11 概念", "W11 Concepts", "W11 Ý tưởng", "W11 Konsep", "W11 Konsepto", "W11 แนวคิด"] },
+      { id: "space", lbl: ["W12 空間", "W12 Space", "W12 Không gian", "W12 Ruang", "W12 Espasyo", "W12 พื้นที่"] },
+      { id: "proposal", lbl: ["競賽提案", "Proposal", "Đề xuất", "Proposal", "Panukala", "ข้อเสนอ"] }
+    ];
+
+    const newsData = [
+      {
+        id: "n1", week: "W12", filter: "space", badge: "green",
+        label: ["空間規劃", "Space Plan", "Không gian", "Tata Ruang", "Espasyo", "ผังพื้นที่"],
+        title: [
+          "《重新定義「便利」：打造跨國籍共融生活節點》簡報與空間模組",
+          "Redefining Convenience: Modular Store Zones Presentation",
+          "Báo cáo “Định nghĩa lại tiện lợi”: Mô-đun không gian",
+          "Presentasi “Mendefinisikan Ulang Praktis” & Modul Ruang",
+          "Presentasyong “Bagong Convenience” at Modular na Zona",
+          "สไลด์ “นิยามใหม่ความสะดวก” และโมดูลพื้นที่ร้าน"
+        ],
+        meta: ["W12 簡報", "W12 Report", "Báo cáo W12", "Laporan W12", "Ulat W12", "รายงาน W12"],
+        desc: [
+          "提出五大空間分區與三種彈性店型配置，以模組化升級降低既有門市改造成本。",
+          "Proposes 5 store zones and 3 flexible formats using low-cost modular upgrades.",
+          "Đề xuất 5 khu chức năng và 3 mô hình cửa hàng linh hoạt tiết kiệm chi phí.",
+          "Mengusulkan 5 zona dan 3 tipe toko modular berbiaya rendah.",
+          "Nagmumungkahi ng 5 zona at 3 modular na laki ng tindahan.",
+          "เสนอ 5 โซนพื้นที่และร้าน 3 ขนาดเพื่อลดต้นทุนการปรับปรุง"
+        ],
+        points: [
+          [
+            "動線：多語入口區 → Culture Market → 智慧服務區 → Family Lounge → 多語結帳台。",
+            "Flow: Multilingual Entry → Culture Market → Smart Service → Family Lounge → Bilingual Checkout.",
+            "Luồng: Cửa đa ngữ → Culture Market → Dịch vụ thông minh → Family Lounge → Quầy thanh toán song ngữ.",
+            "Alur: Pintu Multibahasa → Culture Market → Layanan Pintar → Family Lounge → Kasir Dwibahasa.",
+            "Daloy: Entry → Culture Market → Smart Service → Family Lounge → Bilingual Checkout.",
+            "ลำดับ: ทางเข้าหลายภาษา → Culture Market → บริการอัจฉริยะ → Family Lounge → เคาน์เตอร์ชำระเงิน"
+          ],
+          [
+            "三種店型：小型店、一般型店、大型／校園店。",
+            "Formats: Small, Standard, and Large/Campus stores.",
+            "3 mô hình: Cửa hàng nhỏ, Tiêu chuẩn và Lớn/Trường học.",
+            "3 tipe: Kecil, Standar, dan Besar/Kampus.",
+            "3 uri: Maliit, Karaniwan, at Malaki/Kampus.",
+            "3 รูปแบบ: ร้านเล็ก ร้านทั่วไป และร้านใหญ่/ในมหาวิทยาลัย"
+          ]
+        ]
+      },
+      {
+        id: "n2", week: "W11", filter: "innovation", badge: "teal",
+        label: ["數位概念", "Digital Ideas", "Ý tưởng số", "Konsep Digital", "Digital Ideas", "แนวคิดดิจิทัล"],
+        title: [
+          "三大數位創新子模組提案：FamiGuide、FamiFood Compass、FamiFlow",
+          "Three Digital Sub-Modules: FamiGuide, FamiFood Compass, FamiFlow",
+          "Ba mô-đun số: FamiGuide, FamiFood Compass, FamiFlow",
+          "Tiga Modul Digital: FamiGuide, FamiFood Compass, FamiFlow",
+          "Tatlong Digital Module: FamiGuide, FamiFood Compass, FamiFlow",
+          "สามโมดูลดิจิทัล: FamiGuide, FamiFood Compass, FamiFlow"
+        ],
+        meta: ["Padlet 貼文", "Padlet Post", "Bài Padlet", "Posting Padlet", "Padlet Post", "โพสต์ Padlet"],
+        desc: [
+          "針對問卷痛點規劃三項輔助工具，協助外籍與在地顧客解決操作、缺貨與排隊問題。",
+          "Three supporting concepts addressing guidance, stockouts, and checkout queues.",
+          "Ba công cụ hỗ trợ giải quyết khó khăn ngôn ngữ, hết hàng và xếp hàng.",
+          "Tiga konsep pendukung untuk panduan, stok kosong, dan antrean kasir.",
+          "Tatlong konseptong pantulong para sa gabay, kakulangan ng stock, at pila.",
+          "สามแนวคิดเสริมแก้ปัญหาการใช้งาน สินค้าหมด และการต่อคิว"
+        ],
+        points: [
+          [
+            "FamiGuide：多語介面、FamiPort 雲端列印一鍵教學與即時翻譯。",
+            "FamiGuide: Multilingual UI, FamiPort printing guide, live translation.",
+            "FamiGuide: Giao diện đa ngữ, hướng dẫn in FamiPort và dịch trực tiếp.",
+            "FamiGuide: UI multibahasa, panduan cetak FamiPort, terjemahan langsung.",
+            "FamiGuide: Multilingual UI, gabay sa FamiPort, at agarang salin.",
+            "FamiGuide: เมนูหลายภาษา คู่มือสั่งพิมพ์ FamiPort และแปลภาษาทันที"
+          ],
+          [
+            "FamiFood Compass：回應 21.2% 受訪者的缺貨與飲食標示不清痛點。",
+            "FamiFood Compass: Solves stock & dietary label issues (21.2% of respondents).",
+            "FamiFood Compass: Giải quyết thiếu hàng và nhãn ăn uống (21,2%).",
+            "FamiFood Compass: Mengatasi stok & label diet (21,2% responden).",
+            "FamiFood Compass: Para sa stock at dietary label (21.2%).",
+            "FamiFood Compass: แก้ปัญหาสินค้าหมดและฉลากไม่ชัด (21.2%)"
+          ],
+          [
+            "FamiFlow：回應 27.3% 受訪者的結帳排隊與店員負擔。",
+            "FamiFlow: Tackles long checkout waits and staff load (27.3%).",
+            "FamiFlow: Giảm chờ thanh toán và tải công việc nhân viên (27,3%).",
+            "FamiFlow: Mengurangi antrean kasir & beban staf (27,3%).",
+            "FamiFlow: Binabawasan ang pila sa bayad at trabaho ng staff (27.3%).",
+            "FamiFlow: ลดคิวรอจ่ายเงินและภาระพนักงาน (27.3%)"
+          ]
+        ]
+      },
+      {
+        id: "n3", week: "W10", filter: "marketing", badge: "navy",
+        label: ["行銷旅程", "Journey & Ads", "Hành trình", "Kampanye", "Kampanya", "การตลาด"],
+        title: [
+          "MAX「每週便利追求者」五階段顧客旅程與跨文化社群海報",
+          "MAX 5-Stage Customer Journey & Cross-Cultural Social Posters",
+          "Hành trình 5 bước của MAX & áp phích đa văn hóa",
+          "Perjalanan 5 Tahap MAX & Poster Sosial Lintas Budaya",
+          "5-Yugtong Journey ni MAX at Social Posters",
+          "เส้นทางลูกค้า 5 ขั้นของ MAX และโปสเตอร์โซเชียล"
+        ],
+        meta: ["Padlet 貼文", "Padlet Post", "Bài Padlet", "Posting Padlet", "Padlet Post", "โพสต์ Padlet"],
+        desc: [
+          "涵蓋覺察與探索、考慮與評估、購買、體驗、擁護五階段與捷運燈箱廣告提案。",
+          "Covers Awareness through Advocacy plus MRT lightbox ad & FamiConnect slogans.",
+          "Bao gồm 5 giai đoạn từ Nhận biết đến Ủng hộ cùng quảng cáo tàu điện.",
+          "Mencakup 5 tahap pelanggan plus konsep iklan MRT & FamiConnect.",
+          "Saklaw ang 5 yugto kasama ang MRT ad at FamiConnect.",
+          "ครอบคลุม 5 ขั้นตอนและโฆษณาบนรถไฟฟ้า MRT พร้อมแนวคิด FamiConnect"
+        ],
+        points: [
+          [
+            "社群海報主打多國語言服務、東南亞美食飲品、休憩區與 QR Code。",
+            "Social posters highlight multilingual tools, SEA foods, seating & QR codes.",
+            "Áp phích nhấn mạnh đa ngôn ngữ, món Đông Nam Á, chỗ ngồi và QR.",
+            "Poster menonjolkan multibahasa, makanan Asia Tenggara, kursi & QR.",
+            "Tampok sa poster ang maraming wika, SEA foods, upuan at QR.",
+            "โปสเตอร์ชูจุดเด่นหลายภาษา อาหารอาเซียน ที่นั่ง และ QR Code"
+          ],
+          [
+            "捷運廣告：「3 分鐘搞定你的美味高 CP 值午餐！」搭配 Google Maps 導流。",
+            "MRT ad: 3-minute value lunch paired with Google Maps store finder.",
+            "Quảng cáo MRT: bữa trưa 3 phút kết nối Google Maps.",
+            "Iklan MRT: makan siang 3 menit dengan peta lokasi toko.",
+            "MRT ad: 3-minutong tanghalian na may Google Maps.",
+            "โฆษณา MRT: มื้อเที่ยง 3 นาทีพร้อมลิงก์ Google Maps"
+          ]
+        ]
+      },
+      {
+        id: "n4", week: "W9", filter: "research", badge: "",
+        label: ["研究調查", "Research", "Khảo sát", "Riset", "Panayam", "วิจัย"],
+        title: [
+          "雙學生人物誌（Alex / Chris）與 10 位元智大學學生深度訪談",
+          "Dual Personas (Alex / Chris) & 10 YZU Student Interviews",
+          "2 hồ sơ (Alex / Chris) & phỏng vấn 10 sinh viên YZU",
+          "Dua Persona (Alex / Chris) & 10 Wawancara Mahasiswa YZU",
+          "Dalawang Persona at 10 Panayam sa YZU",
+          "2 โปรไฟล์ (Alex / Chris) และสัมภาษณ์นักศึกษา YZU 10 คน"
+        ],
+        meta: ["Padlet＋企劃書", "Padlet & PDF", "Padlet & PDF", "Padlet & PDF", "Padlet & PDF", "Padlet และ PDF"],
+        desc: [
+          "訪談跨國籍外籍生與本地通勤／住宿生，確認語言障礙、飲食與空間座位三大缺口。",
+          "Identified language, food diversity, and seating/outlet gaps across nationalities.",
+          "Xác định 3 khoảng trống: ngôn ngữ, ẩm thực đa quốc gia và chỗ ngồi.",
+          "Mengidentifikasi celah bahasa, makanan beragam, dan ruang duduk.",
+          "Natukoy ang kakulangan sa wika, pagkain, at upuan.",
+          "พบช่องว่างหลัก 3 ด้าน: ภาษา ความหลากหลายอาหาร และที่นั่ง/ปลั๊กไฟ"
+        ],
+        points: [
+          [
+            "涵蓋越南、菲律賓、印尼、英國、新加坡外籍生與大一～大四本地生。",
+            "Includes Vietnam, Philippines, Indonesia, UK, Singapore & local students.",
+            "Gồm sinh viên Việt Nam, Philippines, Indonesia, Anh, Singapore và Đài Loan.",
+            "Mencakup mahasiswa Vietnam, Filipina, Indonesia, Inggris, Singapura & lokal.",
+            "Kabilang ang estudyante mula Vietnam, Pilipinas, Indonesia, UK, SG at lokal.",
+            "ครอบคลุมนักศึกษาเวียดนาม ฟิลิปปินส์ อินโดนีเซีย อังกฤษ สิงคโปร์ และไต้หวัน"
+          ],
+          [
+            "外籍生期待多語介面與家鄉味，本地生重視插座、座位與低卡蔬果。",
+            "International students want full English UI & home food; locals want plugs & healthy meals.",
+            "Sinh viên ngoại mong có tiếng Anh & đồ quê nhà; sinh viên địa phương cần ổ cắm & ít calo.",
+            "Mahasiswa asing ingin bahasa Inggris & makanan khas; lokal butuh colokan & menu sehat.",
+            "Nais ng dayuhan ang English UI; lokal ang saksakan at masustansyang pagkain.",
+            "ต่างชาติอยากได้เมนูอังกฤษและอาหารบ้านเกิด คนไต้หวันเน้นปลั๊กไฟและอาหารแคลต่ำ"
+          ]
+        ]
+      },
+      {
+        id: "n5", week: "Proposal", filter: "proposal", badge: "orange",
+        label: ["完整企劃", "Full PDF", "Đề xuất", "Proposal", "Buong PDF", "ข้อเสนอฉบับเต็ม"],
+        title: [
+          "《一站，連結全世界：共融式跨文化便利商店服務創新設計》9 章完稿",
+          "One Stop, Connecting the World — Full 9-Chapter Proposal",
+          "Hoàn thiện đề xuất 9 chương “Một điểm dừng, kết nối thế giới”",
+          "Proposal Lengkap 9 Bab “Satu Tempat, Menghubungkan Dunia”",
+          "Buong 9-Kabanatang Panukala “Isang Hinto, Nag-uugnay sa Mundo”",
+          "ข้อเสนอฉบับเต็ม 9 บท “จุดเดียว เชื่อมต่อทั้งโลก”"
+        ],
+        meta: ["2026 PDF 企劃書", "2026 PDF", "PDF 2026", "PDF 2026", "2026 PDF", "PDF ปี 2026"],
+        desc: [
+          "呼應全家與 One-Forty 移工友善服務及 2026 溝通友善墊板 2.0，建立試點到規模化推廣模式。",
+          "Builds on FamilyMart × One-Forty & 2026 Communication Board 2.0 with a pilot-to-scale roadmap.",
+          "Tiếp nối chương trình FamilyMart × One-Forty và Bảng giao tiếp 2.0 (2026).",
+          "Melanjutkan program One-Forty & Papan Komunikasi 2.0 menuju skalabilitas.",
+          "Itinataguyod ang One-Forty at Communication Board 2.0 mula pilot hanggang paglawak.",
+          "ต่อยอดจากโครงการ One-Forty และแผ่นสื่อสาร 2.0 สู่โมเดลขยายสาขา"
+        ],
+        points: [
+          [
+            "商業循環：需求 → 使用 → 消費 → 回訪。",
+            "Business loop: Need → Use → Purchase → Revisit.",
+            "Chu trình: Nhu cầu → Sử dụng → Mua hàng → Quay lại.",
+            "Siklus: Kebutuhan → Penggunaan → Pembelian → Kembali.",
+            "Ikot: Pangangailangan → Paggamit → Pagbili → Pagbalik.",
+            "วงจรธุรกิจ: ความต้องการ → ใช้งาน → ซื้อ → กลับมาซ้ำ"
+          ],
+          [
+            "營運策略：先試辦 → 數據優化 → 擴大複製（校園／社區／移工生活圈型）。",
+            "Rollout: Pilot → Data Optimization → Scale (Campus / Community / Migrant hubs).",
+            "Triển khai: Thử nghiệm → Tối ưu dữ liệu → Nhân rộng.",
+            "Strategi: Uji coba → Optimasi data → Perluasan cabang.",
+            "Paglunsad: Pilot → Pagsusuri ng datos → Paglawak.",
+            "แผนขยายผล: ทดลอง → ปรับตามข้อมูล → ขยายสู่ทำเลเป้าหมาย"
+          ]
+        ]
+      }
+    ];
+
+    const zonesData = [
+      {
+        key: "entrance",
+        step: ["STEP 01 · 看得懂", "STEP 01 · Understand", "BƯỚC 01 · Hiểu rõ", "TAHAP 01 · Paham", "HAKBANG 01 · Unawa", "ขั้น 01 · เข้าใจง่าย"],
+        name: ["多語入口區", "Multilingual Entry", "Cửa vào đa ngữ", "Pintu Multibahasa", "Multilingual Entry", "ทางเข้าหลายภาษา"],
+        short: ["多語引導與 QR", "5 languages & QR", "5 ngôn ngữ & QR", "5 bahasa & QR", "5 wika at QR", "5 ภาษาและ QR"],
+        title: [
+          "01 多語入口區｜進店看得懂",
+          "01 Multilingual Entry | Clear Orientation",
+          "01 Cửa vào đa ngữ | Hiểu ngay khi bước vào",
+          "01 Pintu Multibahasa | Mudah Dipahami",
+          "01 Multilingual Entry | Malinaw na Gabay",
+          "01 ทางเข้าหลายภาษา | เข้าร้านเข้าใจทันที"
+        ],
+        desc: [
+          "在門市入口提供中文、英文、越南文、印尼文、菲律賓文資訊，搭配圖像與 QR Code，幫助初來台灣的顧客快速掌握店內商品與服務位置。",
+          "Displays Chinese, English, Vietnamese, Indonesian, and Filipino signage with icons and QR codes so visitors navigate confidently.",
+          "Cung cấp thông tin tiếng Trung, Anh, Việt, Indonesia, Philippines kèm hình ảnh và mã QR ngay lối vào.",
+          "Menyediakan info Mandarin, Inggris, Vietnam, Indonesia, Filipina dengan ikon dan kode QR di pintu masuk.",
+          "May Mandarin, English, Vietnamese, Indonesian, at Filipino signage na may ikon at QR code.",
+          "ป้าย 5 ภาษา (จีน อังกฤษ เวียดนาม อินโดฯ ฟิลิปปินส์) พร้อมไอคอนและ QR Code"
+        ],
+        tags: [
+          ["中／英／越／印／菲", "ZH / EN / VI / ID / TL", "ZH / EN / VI / ID / TL", "ZH / EN / VI / ID / TL", "ZH / EN / VI / ID / TL", "ZH / EN / VI / ID / TL"],
+          ["圖像化指引", "Visual Icons", "Hình ảnh trực quan", "Ikon Visual", "Visual na Gabay", "สัญลักษณ์ภาพ"],
+          ["入口 QR 導覽", "QR Store Map", "Bản đồ QR", "Peta QR", "QR na Mapa", "แผนที่ QR"]
+        ],
+        pain: [
+          "降低第一時間「不知道東西在哪、不敢問店員」的進店壓力。",
+          "Removes the anxiety of not knowing where items are upon entry.",
+          "Giảm áp lực khi mới vào cửa hàng và ngại hỏi nhân viên.",
+          "Mengurangi rasa canggung saat mencari barang di toko.",
+          "Binabawasan ang kaba sa paghahanap ng mga produkto.",
+          "ลดความประหม่าเมื่อเข้าร้านแล้วไม่รู้ว่าสินค้าอยู่ตรงไหน"
+        ]
+      },
+      {
+        key: "market",
+        step: ["STEP 02 · 找得到", "STEP 02 · Find", "BƯỚC 02 · Tìm thấy", "TAHAP 02 · Temukan", "HAKBANG 02 · Hanap", "ขั้น 02 · หาเจอ"],
+        name: ["Culture Market", "Culture Market", "Culture Market", "Culture Market", "Culture Market", "Culture Market"],
+        short: ["跨文化選物區", "Global snacks & labels", "Hàng đa văn hóa", "Produk lintas budaya", "Produktong global", "โซนสินค้าอาเซียน"],
+        title: [
+          "02 跨文化選物區（Culture Market）｜選購找得到",
+          "02 Culture Market | Easy Product Discovery",
+          "02 Khu Culture Market | Dễ tìm đặc sản quê nhà",
+          "02 Culture Market | Mudah Menemukan Produk",
+          "02 Culture Market | Madaling Mahanap",
+          "02 Culture Market | เลือกซื้อสินค้านานาชาติง่าย"
+        ],
+        desc: [
+          "集結越南、菲律賓、印尼等多國零食、飲料與泡麵，貨架標籤加註英文、原產地語言品名與簡易成分標示。",
+          "Curates Vietnamese, Philippine, and Indonesian snacks, drinks, and noodles with multilingual ingredient tags.",
+          "Tập hợp mì, bánh và đồ uống Việt Nam, Philippines, Indonesia kèm nhãn thành phần đa ngữ.",
+          "Menyediakan camilan, minuman, dan mi Vietnam, Filipina, Indonesia dengan label bahan multibahasa.",
+          "Nagtitipon ng meryenda, inumin, at noodles mula Vietnam, Pilipinas, at Indonesia na may label.",
+          "รวมขนม เครื่องดื่ม และบะหมี่จากเวียดนาม ฟิลิปปินส์ อินโดนีเซีย พร้อมฉลากหลายภาษา"
+        ],
+        tags: [
+          ["東南亞專區", "SEA Selection", "Khu Đông Nam Á", "Area Asia Tenggara", "SEA Selection", "โซนอาเซียน"],
+          ["雙語標籤", "Bilingual Labels", "Nhãn song ngữ", "Label Dwibahasa", "Bilingual Label", "ป้ายสองภาษา"],
+          ["成分免翻譯", "No Translation Needed", "Không cần tự dịch", "Tanpa Perlu Terjemah", "Hindi Kailangan Isalin", "ไม่ต้องแปลเอง"]
+        ],
+        pain: [
+          "省去顧客全程舉手機拍照翻譯的麻煩，也吸引在地人認識異國飲食。",
+          "Eliminates constant phone-camera translation and invites locals to try new flavors.",
+          "Không cần dùng điện thoại dịch liên tục và giúp người địa phương khám phá ẩm thực.",
+          "Tidak perlu terus menerjemahkan lewat ponsel dan memperkenalkan rasa baru.",
+          "Hindi na kailangan mag-translate sa telepono habang namimili.",
+          "ไม่ต้องยกมือถือแปลฉลากตลอดเวลา และชวนคนท้องถิ่นลองอาหารใหม่ๆ"
+        ]
+      },
+      {
+        key: "service",
+        step: ["STEP 03 · 用得會", "STEP 03 · Use", "BƯỚC 03 · Dễ dùng", "TAHAP 03 · Mudah Pakai", "HAKBANG 03 · Gamit", "ขั้น 03 · ใช้เป็น"],
+        name: ["智慧服務區", "Smart Service", "Dịch vụ thông minh", "Layanan Pintar", "Smart Service", "บริการอัจฉริยะ"],
+        short: ["多語 KIOSK", "Multilingual Kiosk", "KIOSK đa ngữ", "KIOSK Multibahasa", "Multilingual Kiosk", "ตู้บริการหลายภาษา"],
+        title: [
+          "03 智慧服務區｜服務用得會",
+          "03 Smart Service Area | Step-by-Step Kiosk",
+          "03 Khu dịch vụ thông minh | Hướng dẫn từng bước",
+          "03 Area Layanan Pintar | Panduan Langkah",
+          "03 Smart Service | Gabay sa Bawat Hakbang",
+          "03 โซนบริการอัจฉริยะ | คู่มือทีละขั้นตอน"
+        ],
+        desc: [
+          "針對影印、寄件、繳費、付款等較複雜的機台服務，搭配多語圖像化與步驟式指引，讓操作零門檻。",
+          "Visual, multilingual guides for printing, shipping, bill payments, and kiosk tasks.",
+          "Hướng dẫn in ấn, gửi hàng, thanh toán bằng hình ảnh đa ngôn ngữ dễ hiểu.",
+          "Panduan visual multibahasa untuk cetak, kirim paket, dan bayar tagihan.",
+          "Gabay na may larawan para sa pag-print, pagpapadala, at pagbabayad.",
+          "คู่มือภาพหลายภาษาสำหรับการพิมพ์ ส่งพัสดุ และจ่ายบิล"
+        ],
+        tags: [
+          ["FamiPort 圖解", "FamiPort Guide", "Hướng dẫn FamiPort", "Panduan FamiPort", "FamiPort Guide", "คู่มือ FamiPort"],
+          ["寄件影印", "Print & Ship", "In & gửi hàng", "Cetak & Kirim", "Print & Ship", "พิมพ์และส่งของ"],
+          ["減輕店員負擔", "Lower Staff Load", "Giảm tải nhân viên", "Ringankan Staf", "Tulong sa Staff", "ลดภาระพนักงาน"]
+        ],
+        pain: [
+          "減少因操作不熟導致排隊與反覆呼喚櫃台店員的情況。",
+          "Reduces kiosk bottlenecks and repeated counter interruptions.",
+          "Giảm ùn tắc trước máy và hạn chế phải gọi nhân viên liên tục.",
+          "Mengurangi antrean di mesin dan panggilan berulang ke kasir.",
+          "Nabawasan ang pila sa kiosk at pagtawag sa kahera.",
+          "ลดคิวหน้าตู้และไม่ต้องเรียกพนักงานบ่อยๆ"
+        ]
+      },
+      {
+        key: "lounge",
+        step: ["STEP 04 · 待得住", "STEP 04 · Stay", "BƯỚC 04 · Ở lại", "TAHAP 04 · Nyaman", "HAKBANG 04 · Pahinga", "ขั้น 04 · นั่งพักได้"],
+        name: ["Family Lounge", "Family Lounge", "Family Lounge", "Family Lounge", "Family Lounge", "Family Lounge"],
+        short: ["共融休憩區", "Seats & outlets", "Chỗ ngồi & ổ cắm", "Kursi & colokan", "Upuan at saksakan", "ที่นั่งและปลั๊กไฟ"],
+        title: [
+          "04 共融休憩區（Family Lounge）｜空間待得住",
+          "04 Family Lounge | Comfortable Shared Space",
+          "04 Family Lounge | Không gian nghỉ ngơi hòa nhập",
+          "04 Family Lounge | Ruang Istirahat Nyaman",
+          "04 Family Lounge | Komportableng Pahingahan",
+          "04 Family Lounge | พื้นที่พักผ่อนร่วมกัน"
+        ],
+        desc: [
+          "規劃舒適座位、桌面與充電插座；小型門市則導入壁面折疊桌或窄型桌面，兼顧坪效與停留品質。",
+          "Offers seating, desks, and power outlets; smaller shops use wall-mounted folding tables.",
+          "Bố trí ghế ngồi, bàn và ổ cắm; cửa hàng nhỏ dùng bàn gấp gắn tường.",
+          "Menyediakan kursi, meja, dan colokan; toko kecil memakai meja lipat dinding.",
+          "May upuan, mesa, at saksakan; folding tables naman sa maliliit na tindahan.",
+          "จัดที่นั่งและปลั๊กไฟ ส่วนร้านเล็กใช้โต๊ะพับติดผนังประหยัดพื้นที่"
+        ],
+        tags: [
+          ["充電插座", "Power Outlets", "Ổ cắm sạc", "Stopkontak", "Saksakan", "ปลั๊กชาร์จ"],
+          ["壁面折疊桌", "Folding Desks", "Bàn gấp tường", "Meja Lipat", "Folding Desk", "โต๊ะพับผนัง"],
+          ["雨傘租借", "Umbrella Rental", "Thuê dù", "Sewa Payung", "Hiram Payong", "ยืมร่ม"]
+        ],
+        pain: [
+          "回應本地學生反映「座位少、沒有插座、店太小」的空間痛點。",
+          "Directly addresses student requests for more seating and charging outlets.",
+          "Giải quyết phản ánh thiếu chỗ ngồi, ổ cắm và cửa hàng chật hẹp.",
+          "Menjawab keluhan mahasiswa soal kurangnya kursi dan colokan.",
+          "Tinutugunan ang hiling para sa mas maraming upuan at saksakan.",
+          "ตอบโจทย์ปัญหาที่นั่งน้อย ไม่มีปลั๊ก และร้านแคบ"
+        ]
+      },
+      {
+        key: "checkout",
+        step: ["STEP 05 · 連起來", "STEP 05 · Connect", "BƯỚC 05 · Kết nối", "TAHAP 05 · Terhubung", "HAKBANG 05 · Ugnayan", "ขั้น 05 · เชื่อมโยง"],
+        name: ["多語結帳台", "Bilingual Checkout", "Quầy đa ngữ", "Kasir Dwibahasa", "Bilingual Checkout", "จุดชำระเงิน"],
+        short: ["明細", "POS item preview", "Chi tiết POS", "Struk POS", "POS preview", "จอ สองภาษา"],
+        title: [
+          "05 日常購物區／結帳台",
+          "05 Checkout Counter",
+          "05 Quầy thanh toán ",
+          "05 Meja Kasir ",
+          "05 Counter ng Bayaran ",
+          "05 เคาน์เตอร์ชำระเงิน "
+        ],
+        desc: [
+          "結帳螢幕提供雙語／多語明細切換，讓顧客即時核對已掃描的品項與金額，確保結帳透明順暢。",
+          "Switches scanned items to the shopper’s language so totals can be checked effortlessly.",
+          "Hiển thị song ngữ mặt hàng đã quét để kiểm tra giá dễ dàng, minh bạch.",
+          "Menampilkan barang yang dipindai dalam bahasa pembeli agar jelas dan transparan.",
+          "Ipinapakita ang mga item sa wika ng mamimili para malinaw ang bayaran.",
+          "แสดงรายการสินค้าและยอดรวมเป็นภาษาที่ลูกค้าเข้าใจได้ทันที"
+        ],
+        tags: [
+          ["雙語 POS", "Bilingual POS", "POS song ngữ", "POS Dwibahasa", "Bilingual POS", "POS สองภาษา"],
+          ["金額透明", "Clear Totals", "Giá rõ ràng", "Total Jelas", "Malinaw na Presyo", "ยอดเงินโปร่งใส"],
+          ["多元支付", "Multi-Payment", "Đa thanh toán", "Multi-Bayar", "Multi-Payment", "จ่ายได้หลายช่องทาง"]
+        ],
+        pain: [
+          "消除語言隔閡帶來的結帳焦慮，又不拖慢原有結帳效率。",
+          "Eases checkout stress without slowing down the queue.",
+          "Xóa bỏ lo lắng khi thanh toán mà không làm chậm tốc độ quầy.",
+          "Menghilangkan rasa cemas di kasir tanpa memperlambat antrean.",
+          "Tinatanggal ang kaba sa pagbabayad nang hindi bumabagal ang pila.",
+          "ลดความกังวลตอนจ่ายเงินโดยไม่ทำให้แถวช้าลง"
+        ]
+      }
+    ];
+
+    const storeTabLabels = {
+      small: ["小型店", "Small Store", "Cửa hàng nhỏ", "Toko Kecil", "Maliit", "ร้านเล็ก"],
+      standard: ["一般型店", "Standard Store", "Tiêu chuẩn", "Toko Standar", "Karaniwan", "ร้านทั่วไป"],
+      campus: ["大型／校園店", "Large / Campus", "Lớn / Trường học", "Besar / Kampus", "Malaki / Kampus", "ร้านใหญ่ / มหาวิทยาลัย"]
+    };
+
+    const storeFormats = {
+      small: {
+        title: ["小型店｜輕量模組配置", "Small Store | Compact Setup", "Cửa hàng nhỏ | Mô-đun gọn nhẹ", "Toko Kecil | Modul Ringkas", "Maliit na Tindahan | Compact", "ร้านขนาดเล็ก | โมดูลกะทัดรัด"],
+        desc: [
+          "適用於店內面積較受限的轉角或社區小型門市，以低改造成本與高坪效為優先。",
+          "Built for tight spaces with low renovation cost and high space efficiency.",
+          "Phù hợp mặt bằng nhỏ, ưu tiên chi phí thấp và tối ưu diện tích.",
+          "Cocok untuk toko sempit dengan biaya rendah dan ruang efisien.",
+          "Para sa masikip na lugar, mababang gastos at sulit na espasyo.",
+          "เหมาะกับร้านพื้นที่จำกัด เน้นต้นทุนต่ำและคุ้มพื้นที่"
+        ],
+        mods: [
+          ["on", "多語入口與 QR", "Multilingual Entry & QR", "Cửa đa ngữ & QR", "Pintu & QR", "Entry at QR", "ทางเข้า & QR"],
+          ["on", "小型跨文化貨架", "Compact Global Shelf", "Kệ đa văn hóa nhỏ", "Rak Global Kecil", "Maliit na Shelf", "ชั้นสินค้าขนาดเล็ก"],
+          ["on", "壁面折疊桌", "Wall Folding Desk", "Bàn gấp tường", "Meja Lipat Dinding", "Folding Desk", "โต๊ะพับติดผนัง"],
+          ["opt", "機台步驟貼紙", "Kiosk Step Stickers", "Tem hướng dẫn máy", "Stiker Panduan", "Sticker Gabay", "สติกเกอร์คู่มือตู้"],
+          ["opt", "POS 語言切換", "POS Language Toggle", "Chuyển ngôn ngữ POS", "Bahasa POS", "POS Language", "สลับภาษาบน POS"],
+          ["off", "大型休憩交流區", "Large Lounge Area", "Khu nghỉ lớn", "Lounge Besar", "Malaking Lounge", "โซนนั่งพักขนาดใหญ่"]
+        ]
+      },
+      standard: {
+        title: ["一般型店｜完整標準模組", "Standard Store | Full Core Setup", "Tiêu chuẩn | Mô-đun đầy đủ", "Toko Standar | Modul Lengkap", "Karaniwan | Kumpletong Setup", "ร้านทั่วไป | โมดูลมาตรฐานครบชุด"],
+        desc: [
+          "適用於都會商圈、通勤族與外籍居民混合分布的標準門市，平衡商品與服務體驗。",
+          "Balanced setup for urban neighborhoods serving commuters and expats.",
+          "Phù hợp khu đô thị đông đúc, cân bằng sản phẩm và dịch vụ.",
+          "Seimbang untuk area kota dengan pelanggan lokal dan asing.",
+          "Para sa siyudad na pinagsamang lokal at dayuhan ang mamimili.",
+          "เหมาะกับทำเลเมืองที่ลูกค้าทั้งคนท้องถิ่นและชาวต่างชาติใช้บริการร่วมกัน"
+        ],
+        mods: [
+          ["on", "五語入口區", "5-Language Entry", "Cửa 5 ngôn ngữ", "Pintu 5 Bahasa", "5-Language Entry", "ทางเข้า 5 ภาษา"],
+          ["on", "Culture Market 專架", "Culture Market Rack", "Kệ Culture Market", "Rak Culture Market", "Culture Market", "ชั้น Culture Market"],
+          ["on", "智慧服務圖解區", "Smart Service Boards", "Bảng hướng dẫn số", "Papan Panduan", "Smart Service", "ป้ายแนะนำบริการ"],
+          ["on", "基礎插座休憩區", "Seating + Outlets", "Ghế ngồi有 ổ cắm", "Kursi + Colokan", "Upuan + Saksakan", "ที่นั่งพร้อมปลั๊กไฟ"],
+          ["on", "結帳", " Checkout Screen", " song ngữ", "Dwibahasa", "Bilingual POS", "จอ สองภาษา"],
+          ["opt", "雨傘租借加值", "Umbrella Rental", "Thuê dù tiện ích", "Sewa Payung", "Hiram Payong", "บริการยืมร่ม"]
+        ]
+      },
+      campus: {
+        title: ["大型／校園店｜旗艦交流據點", "Large / Campus | Flagship Hub", "Lớn / Trường học | Điểm mẫu", "Besar / Kampus | Hub Utama", "Malaki / Kampus | Flagship", "ร้านใหญ่ / มหาวิทยาลัย | สาขาต้นแบบ"],
+        desc: [
+          "優先作為國際學生與在地學生密集區的首波試點，透過銷售、使用率與滿意度數據滾動優化。",
+          "First-wave pilot hub using sales, usage, and satisfaction data to optimize.",
+          "Điểm thí điểm ưu tiên gần trường học để tối ưu bằng dữ liệu thực tế.",
+          "Prioritas uji coba dekat kampus dengan optimasi berbasis data.",
+          "Unang pilot site malapit sa kampus na gumagamit ng datos.",
+          "สาขาทดลองแรกใกล้กลุ่มนักศึกษาต่างชาติเพื่อเก็บข้อมูลปรับปรุง"
+        ],
+        mods: [
+          ["on", "入口＋數位看板", "Entry + Digital Sign", "Cửa + bảng điện tử", "Pintu + Layar", "Digital Signage", "ป้ายดิจิทัลทางเข้า"],
+          ["on", "擴大版選物區", "Expanded Market", "Culture Market lớn", "Market Diperluas", "Malawak na Market", "โซนสินค้าขนาดใหญ่"],
+          ["on", "機台分流指引", "Kiosk Queue Flow", "Phân luồng máy", "Alur Mesin", "Kiosk Flow", "จัดระเบียบคิวหน้าตู้"],
+          ["on", "擴充版 Lounge", "Full Family Lounge", "Family Lounge rộng", "Lounge Lengkap", "Full Lounge", "Lounge ขยายเต็มรูปแบบ"],
+          ["on", "多語自取整合", "Express + Multi POS", "Lấy nhanh + POS", "Ambil Cepat + POS", "Express + POS", "รับไว +  หลายภาษา"],
+          ["on", "數據追蹤試點", "Data Pilot Tracking", "Theo dõi dữ liệu", "Pelacakan Data", "Data Tracking", "ติดตามข้อมูลวัดผล"]
+        ]
+      }
+    };
+
+    const statusNote = {
+      on: ["標配", "Core", "Cơ bản", "Utama", "Core", "มาตรฐาน"],
+      opt: ["選配", "Optional", "Tùy chọn", "Opsional", "Opsiyonal", "เพิ่มเติม"],
+      off: ["暫緩", "Deferred", "Tạm hoãn", "Ditunda", "Ipagpaliban", "ชะลอไว้"]
+    };
+
+    const posCats = [
+      { id: "all", lbl: ["全部商品", "All Items", "Tất cả", "Semua", "Lahat", "ทั้งหมด"] },
+      { id: "sea", lbl: ["東南亞特色", "SEA Picks", "Đông Nam Á", "Asia Tenggara", "SEA Picks", "อาหารอาเซียน"] },
+      { id: "noPork", lbl: ["無豬肉／清真友善", "No Pork / Halal", "Không thịt lợn", "Tanpa Babi / Halal", "Walang Baboy", "ไม่มีหมู / ฮาลาล"] },
+      { id: "veg", lbl: ["蔬食／低卡", "Veggie / Light", "Chay / Ít calo", "Sayur / Rendah Kalori", "Gulay / Light", "ผัก / แคลอรีต่ำ"] }
+    ];
+
+    const posProducts = [
+      {
+        id: "p1", price: 95, cats: ["noPork"],
+        tags: [{ cls: "", lbl: ["不含豬肉", "No Pork", "Không thịt lợn", "Tanpa Babi", "Walang Baboy", "ไม่มีหมู"] }],
+        names: ["雞排 Bento", "Chicken Cutlet Bento", "Cơm gà rán Bento", "Bento Ayam Goreng", "Chicken Cutlet Bento", "เบนโตะไก่ทอด"],
+        desc: [
+          "呼應企劃書圖三 介面示範品項，酥脆雞排配飯與配菜。",
+          "Featured in Figure 3 mockup: crispy chicken cutlet with rice.",
+          "Sản phẩm minh họa Hình 3: cơm gà rán giòn kèm rau.",
+          "Produk demo Gambar 3: ayam goreng renyah dengan nasi.",
+          "Demo item sa Figure 3: crispy chicken cutlet na may kanin.",
+          "สินค้าตัวอย่างจากภาพที่ 3: ข้าวไก่ทอดกรอบพร้อมเครื่องเคียง"
+        ],
+        pts: [
+          ["成分：雞肉、白飯、時蔬（示意）。", "Main: Chicken, rice, veggies (demo).", "Chính: Gà, cơm, rau (minh họa).", "Utama: Ayam, nasi, sayur (demo).", "Pangunahin: Manok, kanin, gulay.", "หลัก: ไก่ ข้าว ผัก (ตัวอย่าง)"],
+          ["過敏原：含小麥、大豆（示意）。", "Allergens: Wheat, soy (demo).", "Dị ứng: Lúa mì, đậu nành.", "Alergen: Gandum, kedelai.", "Allergen: Trigo, toyo.", "สารก่อภูมิแพ้: ข้าวสาลี ถั่วเหลือง"]
+        ]
+      },
+      {
+        id: "p2", price: 25, cats: ["noPork", "veg"],
+        tags: [
+          { cls: "", lbl: ["純素", "Vegan", "Thuần chay", "Vegan", "Vegan", "วีแกน"] },
+          { cls: "", lbl: ["不含豬肉", "No Pork", "Không thịt lợn", "Tanpa Babi", "Walang Baboy", "ไม่มีหมู"] }
+        ],
+        names: ["黑松沙士", "HeySong Sarsaparilla", "Nước xá xị HeySong", "HeySong Sarsaparilla", "HeySong Sarsaparilla", "น้ำซาร์ซาพาริลลา HeySong"],
+        desc: [
+          "台灣經典汽水代表，亦出現於企劃書圖三結帳明細示範畫面。",
+          "Classic Taiwanese soda featured in Figure 3 receipt mockup.",
+          "Nước ngọt đặc trưng Đài Loan xuất hiện ở Hình 3.",
+          "Soda klasik Taiwan pada demo struk Gambar 3.",
+          "Sikat na soda sa Taiwan sa Figure 3 demo.",
+          "น้ำอัดลมคลาสสิกของไต้หวันในภาพตัวอย่างที่ 3"
+        ],
+        pts: [
+          ["類別：碳酸飲料（示意）。", "Type: Carbonated drink.", "Loại: Nước có ga.", "Jenis: Minuman soda.", "Uri: Carbonated drink.", "ประเภท: เครื่องดื่มอัดลม"],
+          ["標示：不含豬肉與動物性成分。", "No pork or animal ingredients.", "Không thịt lợn, thuần chay.", "Tanpa babi & hewani.", "Walang baboy o karne.", "ไม่มีส่วนผสมจากหมูหรือสัตว์"]
+        ]
+      },
+      {
+        id: "p3", price: 45, cats: ["sea", "noPork"],
+        tags: [
+          { cls: "sea", lbl: ["東南亞特色", "SEA Pick", "Đông Nam Á", "Asia Tenggara", "SEA Pick", "อาเซียน"] },
+          { cls: "", lbl: ["不含豬肉", "No Pork", "Không thịt lợn", "Tanpa Babi", "Walang Baboy", "ไม่มีหมู"] }
+        ],
+        names: ["越南牛肉河粉杯麵（示意）", "Vietnamese Beef Pho Cup", "Phở bò ăn liền Việt Nam", "Mie Pho Sapi Vietnam", "Vietnamese Beef Pho Cup", "เฝอเนื้อเวียดนามถ้วย (ตัวอย่าง)"],
+        desc: [
+          "對應訪談 A、I 越南外籍生對家鄉味美食的需求（示範商品）。",
+          "Inspired by interviewees A & I asking for Vietnamese food (demo).",
+          "Đáp ứng nhu cầu món quê nhà từ phỏng vấn A & I.",
+          "Menjawab permintaan makanan Vietnam pada wawancara A & I.",
+          "Batay sa panayam A at I para sa pagkaing Vietnamese.",
+          "อิงจากบทสัมภาษณ์ A และ I ที่ต้องการอาหารเวียดนาม"
+        ],
+        pts: [
+          ["特色：附越語標籤與簡易沖泡圖。", "Vietnamese tag & visual cooking steps.", "Nhãn tiếng Việt và hình hướng dẫn.", "Label Vietnam & panduan seduh.", "May label at visual na gabay.", "มีป้ายเวียดนามและภาพวิธีชง"],
+          ["位置：Culture Market 越南專區。", "Location: Culture Market Vietnam shelf.", "Vị trí: Kệ Việt Nam.", "Lokasi: Rak Vietnam.", "Lokasyon: Vietnam shelf.", "ตำแหน่ง: ชั้นสินค้าเวียดนาม"]
+        ]
+      },
+      {
+        id: "p4", price: 32, cats: ["sea", "noPork"],
+        tags: [
+          { cls: "sea", lbl: ["東南亞特色", "SEA Pick", "Đông Nam Á", "Asia Tenggara", "SEA Pick", "อาเซียน"] },
+          { cls: "", lbl: ["清真友善", "Halal Friendly", "Thân thiện Halal", "Ramah Halal", "Halal Friendly", "เป็นมิตรฮาลาล"] }
+        ],
+        names: ["印尼風味乾炒麵（示意）", "Indonesian Mi Goreng", "Mì xào Indonesia", "Mi Goreng Indonesia", "Indonesian Mi Goreng", "หมี่โกเร็งอินโดนีเซีย (ตัวอย่าง)"],
+        desc: [
+          "對應訪談 E 印尼外籍生幾乎每天購買泡麵之需求（示範商品）。",
+          "Inspired by interviewee E who buys Indonesian noodles daily (demo).",
+          "Theo nhu cầu mua mì Indonesia hằng ngày của mẫu E.",
+          "Sesuai wawancara E yang membeli mi Indonesia tiap hari.",
+          "Batay sa panayam E para sa Indonesian noodles.",
+          "อิงจากผู้ให้สัมภาษณ์ E ที่ซื้อบะหมี่อินโดฯ เกือบทุกวัน"
+        ],
+        pts: [
+          ["標示：清楚列出清真與過敏原資訊（示意）。", "Clear Halal & allergen notice (demo).", "Ghi rõ thông tin Halal & dị ứng.", "Info Halal & alergen jelas.", "Malinaw na Halal at allergen info.", "แสดงข้อมูลฮาลาลและภูมิแพ้ชัดเจน"],
+          ["節省顧客手機翻譯時間。", "Saves phone-translation effort.", "Tiết kiệm thời gian tự dịch.", "Hemat waktu terjemah di ponsel.", "Tipid sa oras ng pagsasalin.", "ประหยัดเวลาแปลภาษา"]
+        ]
+      },
+      {
+        id: "p5", price: 38, cats: ["sea", "noPork", "veg"],
+        tags: [
+          { cls: "sea", lbl: ["東南亞特色", "SEA Pick", "Đông Nam Á", "Asia Tenggara", "SEA Pick", "อาเซียน"] },
+          { cls: "", lbl: ["蔬食可", "Vegetarian", "Chay", "Vegetarian", "Vegetarian", "มังสวิรัติ"] }
+        ],
+        names: ["菲律賓熱帶果汁（示意）", "Philippine Tropical Juice", "Nước ép nhiệt đới Philippines", "Jus Tropis Filipina", "Philippine Tropical Juice", "น้ำผลไม้เขตร้อนฟิลิปปินส์ (ตัวอย่าง)"],
+        desc: [
+          "對應訪談 C 菲律賓外籍生想購買家鄉零食與飲料的需求（示範商品）。",
+          "Inspired by interviewee C seeking Filipino snacks & drinks (demo).",
+          "Theo nhu cầu đồ uống Philippines từ phỏng vấn C.",
+          "Menjawab permintaan minuman Filipina di wawancara C.",
+          "Batay sa panayam C para sa inuming Pilipino.",
+          "อิงจากผู้ให้สัมภาษณ์ C ที่ต้องการเครื่องดื่มฟิลิปปินส์"
+        ],
+        pts: [
+          ["飲食標籤：素食可飲、無酒精。", "Vegetarian & alcohol-free.", "Đồ uống chay, không cồn.", "Vegetarian & bebas alkohol.", "Vegetarian at walang alkohol.", "มังสวิรัติและไม่มีแอลกอฮอล์"],
+          ["提供英／菲雙語簡易品名。", "Shows English & Tagalog label.", "Kèm tên tiếng Anh & Tagalog.", "Label Inggris & Tagalog.", "May English at Tagalog label.", "มีชื่อภาษาอังกฤษและตากาล็อก"]
+        ]
+      },
+      {
+        id: "p6", price: 79, cats: ["veg", "noPork"],
+        tags: [
+          { cls: "", lbl: ["低卡蔬食", "Low-Cal Veg", "Ít calo", "Rendah Kalori", "Low-Cal", "แคลต่ำ"] },
+          { cls: "", lbl: ["不含豬肉", "No Pork", "Không thịt lợn", "Tanpa Babi", "Walang Baboy", "ไม่มีหมู"] }
+        ],
+        names: ["高纖蔬果溫沙拉（示意）", "High-Fiber Veggie Salad", "Salad rau củ ít calo", "Salad Sayur Rendah Kalori", "Low-Calorie Veggie Salad", "สลัดผักไฟเบอร์สูง (ตัวอย่าง)"],
+        desc: [
+          "對應訪談 D、J 本地學生期待增加蔬果與低卡健身食品的需求（示範商品）。",
+          "Addresses interviewees D & J asking for veggies and low-cal options.",
+          "Đáp ứng nhu cầu rau củ & ít calo của sinh viên D & J.",
+          "Menjawab permintaan menu sehat & rendah kalori dari D & J.",
+          "Para sa hiling nina D at J na masustansya at low-cal.",
+          "ตอบโจทย์ผู้ให้สัมภาษณ์ D และ J ที่ต้องการผักและอาหารแคลต่ำ"
+        ],
+        pts: [
+          ["推薦：健身後補給與通勤輕食。", "Great post-workout or light meal.", "Phù hợp sau tập gym hoặc bữa nhẹ.", "Cocok usai olahraga / makan ringan.", "Mainam pagkatapos mag-ehersisyo.", "เหมาะหลังออกกำลังกายหรือมื้อเบา"],
+          ["熱量與營養素以清晰標籤標示（示意）。", "Clear calorie & nutrition badge.", "Nhãn calo & dinh dưỡng rõ ràng.", "Label kalori & nutrisi jelas.", "Malinaw na calorie label.", "ฉลากแคลอรีและโภชนาการชัดเจน"]
+        ]
+      }
+    ];
+
+    const posUI = {
+      total: ["總計", "Total", "Tổng cộng", "Total", "Kabuuan", "รวมทั้งหมด"],
+      empty: [
+        "購物明細目前是空的，請點選左側商品加入。",
+        "Cart is empty. Select items on the left.",
+        "Chưa có sản phẩm. Vui lòng chọn ở bên trái.",
+        "Keranjang kosong. Pilih barang di kiri.",
+        "Walang laman. Pumili ng produkto sa kaliwa.",
+        "ยังไม่มีสินค้า กรุณากดเลือกจากด้านซ้าย"
+      ],
+      paid: [
+        "已產生多語結帳明細！請核對品項與金額。",
+        "Multilingual receipt ready. Please verify items & total.",
+        "Đã tạo hóa đơn đa ngữ. Vui lòng kiểm tra.",
+        "Struk multibahasa siap. Silakan periksa kembali.",
+        "Handa na ang resibo. Pakisuri ang mga item.",
+        "สร้างใบเสร็จหลายภาษาแล้ว กรุณาตรวจสอบรายการและยอดรวม"
+      ],
+      btnPay: ["確認結帳明細", "Confirm Receipt", "Xác nhận", "Konfirmasi", "Kumpirmahin", "ยืนยันรายการ"],
+      btnClear: ["清空", "Clear", "Xóa", "Hapus", "I-clear", "ล้าง"]
+    };
+
+    const personas = [
+      {
+        badgeCls: "",
+        badge: ["Persona 1 · 外籍學生", "Persona 1 · Int'l Student", "Hồ sơ 1 · SV Quốc tế", "Persona 1 · Mhs Asing", "Persona 1 · Dayuhang Est.", "โปรไฟล์ 1 · นศ.ต่างชาติ"],
+        name: "Global Student Alex",
+        items: [
+          ["對象：越南、菲律賓、印尼、英國、新加坡等國際生，每週 2–4 次。", "Vietnam, Philippines, Indonesia, UK, Singapore; 2–4x/week.", "SV Việt Nam, Philippines, Indonesia, Anh, SG; 2–4 lần/tuần.", "Mhs Vietnam, Filipina, Indonesia, Inggris, SG; 2–4x/mgg.", "Mula Vietnam, Pilipinas, Indonesia, UK, SG; 2–4x/linggo.", "เวียดนาม ฟิลิปปินส์ อินโดฯ อังกฤษ SG; 2–4 ครั้ง/สัปดาห์"],
+          ["需求：家鄉零食泡麵、快速餐點、寄件與影印服務。", "Home snacks/noodles, quick meals, shipping & printing.", "Đồ ăn quê nhà, bữa nhanh, gửi hàng & in ấn.", "Camilan khas, makan cepat, kirim paket & cetak.", "Meryenda, mabilis na pagkain, padala at print.", "ขนมบ้านเกิด อาหารไว ส่งพัสดุ และพิมพ์เอกสาร"],
+          ["痛點：英文介面不完整、東南亞食品選擇偏少。", "Incomplete English UI & limited SEA foods.", "Tiếng Anh chưa đầy đủ, ít đồ Đông Nam Á.", "Bahasa Inggris terbatas & produk Asia Tenggara sedikit.", "Kulang sa English UI at SEA products.", "เมนูอังกฤษไม่ครบ และอาหารอาเซียนมีน้อย"],
+          ["期待：雨傘租借與餐點推薦等加值服務。", "Umbrella rental & meal recommendations.", "Thuê dù và gợi ý món ăn.", "Sewa payung & rekomendasi menu.", "Hiram ng payong at rekomendasyon ng pagkain.", "บริการยืมร่มและแนะนำเมนูอาหาร"]
+        ]
+      },
+      {
+        badgeCls: "green",
+        badge: ["Persona 2 · 在地學生", "Persona 2 · Local Student", "Hồ sơ 2 · SV Đài Loan", "Persona 2 · Mhs Lokal", "Persona 2 · Lokal na Est.", "โปรไฟล์ 2 · นศ.ไต้หวัน"],
+        name: "Campus Commuter Chris",
+        items: [
+          ["對象：大一至大四通勤與住宿生，每週 2–4 次。", "Local undergrads (commuters & dorm); 2–4x/week.", "SV địa phương (đi về & KTX); 2–4 lần/tuần.", "Mahasiswa lokal (pulang-pergi & asrama); 2–4x/mgg.", "Lokal na estudyante (commuter/dorm); 2–4x/linggo.", "นศ.ท้องถิ่น (ไปกลับ/หอพัก); 2–4 ครั้ง/สัปดาห์"],
+          ["需求：快速早午餐、運動後低卡蔬果、課間休憩空間。", "Quick meals, post-workout low-cal food & break seating.", "Bữa nhanh, đồ ít calo sau tập & chỗ nghỉ.", "Makan cepat, menu rendah kalori & ruang istirahat.", "Mabilis na pagkain, low-cal food at pahingahan.", "มื้อไว อาหารแคลต่ำหลังออกกำลัง และที่พักระหว่างคาบ"],
+          ["痛點：店內座位不足、缺乏插座、健康飲食選項少。", "Too few seats, no power outlets & few veggies.", "Ít ghế ngồi, thiếu ổ cắm, ít đồ ăn lành mạnh.", "Kursi kurang, tanpa colokan & sayur terbatas.", "Kaunting upuan, walang saksakan at gulay.", "ที่นั่งน้อย ไม่มีปลั๊ก และผักผลไม้มีจำกัด"],
+          ["偏好：重視品質與 CP 值，把超商當課間功能空間。", "Values quality, fair price & functional study space.", "Ưu tiên chất lượng, giá hợp lý và không gian tiện ích.", "Menghargai kualitas, harga wajar & ruang nyaman.", "Pahalaga sa kalidad, presyo at komportableng espasyo.", "เน้นคุณภาพ คุ้มราคา และพื้นที่พักที่ใช้งานได้จริง"]
+        ]
+      }
+    ];
+
+    // 10 位元智大學學生訪談（[編號, 身分, 頻率, 需求, 多語言1/0, 多國商品1/0, 改善]）
+    const interviews = [
+      ["A", ["越南外籍生", "Vietnamese Student", "SV Việt Nam", "Mhs Vietnam", "Est. Vietnamese", "นศ.เวียดนาม"], ["每週 3–4 次", "3–4x/wk", "3–4 lần/tuần", "3–4x/mgg", "3–4x/linggo", "3–4 ครั้ง/สัปดาห์"], ["飲料、餐點、日用品、寄件", "Drinks, food, essentials, shipping", "Đồ uống, ăn uống, gửi hàng", "Minuman, makan, kirim paket", "Inumin, pagkain, padala", "เครื่องดื่ม อาหาร ส่งของ"], 1, 1, ["多一點越南美食", "More Vietnamese food", "Thêm món Việt Nam", "Tambah makanan Vietnam", "Mas maraming pagkaing VN", "เพิ่มอาหารเวียดนาม"]],
+      ["B", ["大三通勤生", "Junior Commuter", "SV năm 3", "Mhs Tk.3", "3rd yr Commuter", "นศ.ปี 3 ไปกลับ"], ["每週 2–3 次", "2–3x/wk", "2–3 lần/tuần", "2–3x/mgg", "2–3x/linggo", "2–3 ครั้ง/สัปดาห์"], ["買食物", "Buy food", "Mua đồ ăn", "Beli makan", "Bumili ng pagkain", "ซื้ออาหาร"], 0, 1, ["增加有插座的桌子", "Add desks with outlets", "Thêm bàn có ổ cắm", "Meja dengan colokan", "Mesang may saksakan", "เพิ่มโต๊ะที่มีปลั๊กไฟ"]],
+      ["C", ["菲律賓外籍生", "Filipino Student", "SV Philippines", "Mhs Filipina", "Est. Pilipino", "นศ.ฟิลิปปินส์"], ["每週 2–3 次", "2–3x/wk", "2–3 lần/tuần", "2–3x/mgg", "2–3x/linggo", "2–3 ครั้ง/สัปดาห์"], ["菲律賓零食、飲料、泡麵", "Filipino snacks, drinks, noodles", "Bánh, nước, mì Philippines", "Camilan & mi Filipina", "Pagkaing Pilipino", "ขนมและบะหมี่ฟิลิปปินส์"], 1, 1, ["付款/影印/寄件英文更完整", "Full English pay/print/ship", "Đủ tiếng Anh thanh toán/in", "Inggris lengkap utk layanan", "Buong English sa serbisyo", "อังกฤษครบทั้งจ่าย/พิมพ์/ส่ง"]],
+      ["D", ["大四通勤生", "Senior Commuter", "SV năm 4", "Mhs Tk.4", "4th yr Commuter", "นศ.ปี 4 ไปกลับ"], ["每週 3–4 次", "3–4x/wk", "3–4 lần/tuần", "3–4x/mgg", "3–4x/linggo", "3–4 ครั้ง/สัปดาห์"], ["健身後想買健身食品", "Post-workout meals", "Đồ ăn sau tập gym", "Makanan usai fitness", "Pagkain matapos mag-gym", "อาหารหลังออกกำลังกาย"], 1, 1, ["多一點蔬菜選擇", "More vegetable options", "Thêm lựa chọn rau củ", "Lebih banyak pilihan sayur", "Mas maraming gulay", "เพิ่มเมนูผัก"]],
+      ["E", ["印尼外籍生", "Indonesian Student", "SV Indonesia", "Mhs Indonesia", "Est. Indonesian", "นศ.อินโดนีเซีย"], ["幾乎每天", "Almost daily", "Hầu như hằng ngày", "Hampir setiap hari", "Halos araw-araw", "เกือบทุกวัน"], ["買印尼泡麵", "Indonesian noodles", "Mì gói Indonesia", "Mi instan Indonesia", "Indonesian noodles", "บะหมี่อินโดนีเซีย"], 1, 1, ["英文資訊再多一點", "More English info", "Thêm tiếng Anh", "Tambah info Inggris", "Dagdag na English info", "เพิ่มข้อมูลภาษาอังกฤษ"]],
+      ["F", ["英國外籍生", "UK Student", "SV Anh Quốc", "Mhs Inggris", "Est. UK", "นศ.อังกฤษ"], ["每週 1–2 次", "1–2x/wk", "1–2 lần/tuần", "1–2x/mgg", "1–2x/linggo", "1–2 ครั้ง/สัปดาห์"], ["想買不同國家的食品", "Food from various countries", "Thử món nhiều nước", "Produk berbagai negara", "Pagkain ng iba't ibang bansa", "ซื้ออาหารหลากหลายชาติ"], 1, 1, ["英文完整＋多些座位", "Better English & more seats", "Đủ tiếng Anh + thêm ghế", "Inggris & tambah kursi", "English + maraming upuan", "อังกฤษครบและเพิ่มที่นั่ง"]],
+      ["G", ["大一住宿生", "Freshman Dorm", "SV năm 1 KTX", "Mhs Tk.1 Asrama", "1st yr Dorm", "นศ.ปี 1 หอพัก"], ["每週 3 次", "3x/wk", "3 lần/tuần", "3x/mgg", "3x/linggo", "3 ครั้ง/สัปดาห์"], ["買午餐", "Buy lunch", "Mua bữa trưa", "Beli makan siang", "Bumili ng tanghalian", "ซื้ออาหารกลางวัน"], 1, 1, ["店太小，多點位子", "Too small; add seats", "Cửa hàng nhỏ, thêm ghế", "Toko kecil, tambah kursi", "Maliit; dagdag upuan", "ร้านเล็ก ควรเพิ่มที่นั่ง"]],
+      ["H", ["新加坡外籍生", "Singaporean Student", "SV Singapore", "Mhs Singapura", "Est. Singaporean", "นศ.สิงคโปร์"], ["每週 3–4 次", "3–4x/wk", "3–4 lần/tuần", "3–4x/mgg", "3–4x/linggo", "3–4 ครั้ง/สัปดาห์"], ["早餐、飲料和零食", "Breakfast, drinks, snacks", "Bữa sáng, nước, bánh", "Sarapan, minum, camilan", "Almusal, inumin, meryenda", "อาหารเช้า เครื่องดื่ม ขนม"], 1, 1, ["餐點推薦與雨傘租借", "Meal recs & umbrella rental", "Gợi ý món & thuê dù", "Rekomendasi & sewa payung", "Rekomendasyon & hiram payong", "แนะนำเมนูและยืมร่ม"]],
+      ["I", ["越南外籍生", "Vietnamese Student", "SV Việt Nam", "Mhs Vietnam", "Est. Vietnamese", "นศ.เวียดนาม"], ["每週 2–3 次", "2–3x/wk", "2–3 lần/tuần", "2–3x/mgg", "2–3x/linggo", "2–3 ครั้ง/สัปดาห์"], ["早餐、飲料、零食、日用品", "Breakfast, snacks, essentials", "Bữa sáng, đồ dùng", "Sarapan & kebutuhan", "Almusal at kailangan", "อาหารเช้า ขนม ของใช้"], 1, 1, ["增加英文與越南文資訊", "More English & Vietnamese", "Thêm tiếng Anh & Việt", "Info Inggris & Vietnam", "English at Vietnamese", "เพิ่มข้อมูลอังกฤษและเวียดนาม"]],
+      ["J", ["大二通勤生", "Sophomore Commuter", "SV năm 2", "Mhs Tk.2", "2nd yr Commuter", "นศ.ปี 2 ไปกลับ"], ["常常", "Often", "Thường xuyên", "Sering", "Madalas", "บ่อยครั้ง"], ["買早餐", "Buy breakfast", "Mua bữa sáng", "Beli sarapan", "Bumili ng almusal", "ซื้ออาหารเช้า"], 1, 1, ["提升餐點品質與低卡食品", "Better food & low-cal picks", "Tăng chất lượng & ít calo", "Kualitas & rendah kalori", "Masarap at low-cal", "เพิ่มคุณภาพและอาหารแคลต่ำ"]]
+    ];
+
+    const journeyStages = [
+      {
+        key: "awareness", tab: ["1. 覺察與探索", "1. Awareness", "1. Nhận biết", "1. Kesadaran", "1. Kamalayan", "1. รับรู้"],
+        title: ["第一階段：覺察與探索（Awareness）", "Stage 1: Awareness", "Giai đoạn 1: Nhận biết", "Tahap 1: Kesadaran", "Yugto 1: Kamalayan", "ขั้นที่ 1: การรับรู้"],
+        desc: ["通勤或經過捷運站時，初次認識全家的快速補給與多語友善服務。", "Discovers quick meals and multilingual services via social posts or MRT ads.", "Biết đến dịch vụ đa ngữ và bữa ăn nhanh qua mạng xã hội và tàu điện.", "Mengenal layanan multibahasa & makan cepat dari media sosial / iklan MRT.", "Nakikilala ang serbisyo sa social media at MRT ads.", "รู้จักบริการหลายภาษาและมื้อไวจากโซเชียลและโฆษณา MRT"],
+        pts: [
+          ["接觸點：Instagram 貼文、公車站／捷運廣告、在地社團。", "Touchpoints: Instagram, bus/MRT ads, student groups.", "Điểm chạm: Instagram, quảng cáo MRT, nhóm SV.", "Titik sentuh: Instagram, iklan MRT, grup mahasiswa.", "Touchpoints: Instagram, bus/MRT ads, grupo.", "จุดสัมผัส: Instagram ป้ายรถเมล์/MRT กลุ่มนักศึกษา"],
+          ["W10 海報附上 QR Code 導覽「一站連結全世界」。", "W10 poster adds QR code for One Stop hub.", "Áp phích W10 kèm QR dẫn tới thông tin dịch vụ.", "Poster W10 memakai QR code informasi layanan.", "May QR code ang poster W10.", "โปสเตอร์ W10 มี QR Code พาไปรู้จักบริการ"]
+        ]
+      },
+      {
+        key: "consideration", tab: ["2. 考慮與評估", "2. Consideration", "2. Cân nhắc", "2. Pertimbangan", "2. Pagsasaalang-alang", "2. พิจารณา"],
+        title: ["第二階段：考慮與評估（Consideration）", "Stage 2: Consideration", "Giai đoạn 2: Cân nhắc", "Tahap 2: Pertimbangan", "Yugto 2: Pagsusuri", "ขั้นที่ 2: การพิจารณา"],
+        desc: ["比較午餐選擇與門市距離，確認寄件、繳費與語言支援符合需求。", "Compares lunch choices, proximity, and language support before visiting.", "So sánh khoảng cách, bữa ăn và hỗ trợ ngôn ngữ trước khi vào cửa hàng.", "Membandingkan menu, jarak, dan dukungan bahasa.", "Kinukumpara ang pagkain, layo, at suporta sa wika.", "เปรียบเทียบมื้ออาหาร ระยะทาง และการรองรับภาษา"],
+        pts: [
+          ["接觸點：Google Maps、同事口碑、外送與 App 價格比較。", "Touchpoints: Google Maps, word-of-mouth, App comparison.", "Điểm chạm: Google Maps, bạn bè, so sánh App.", "Titik sentuh: Google Maps, ulasan, aplikasi.", "Touchpoints: Google Maps, rekomendasyon, App.", "จุดสัมผัส: Google Maps คำแนะนำ เปรียบเทียบในแอป"],
+          ["關鍵考量：速度、合理價格與餐點品質取得平衡。", "Balances speed, fair price, and food quality.", "Cân bằng tốc độ, giá cả và chất lượng.", "Seimbang antara cepat, harga, dan kualitas.", "Balanse ang bilis, presyo, at kalidad.", "สมดุลระหว่างความไว ราคา และคุณภาพ"]
+        ]
+      },
+      {
+        key: "purchase", tab: ["3. 購買", "3. Purchase", "3. Mua hàng", "3. Pembelian", "3. Pagbili", "3. ซื้อ"],
+        title: ["第三階段：購買（Purchase）", "Stage 3: Purchase", "Giai đoạn 3: Mua hàng", "Tahap 3: Pembelian", "Yugto 3: Pagbili", "ขั้นที่ 3: การซื้อ"],
+        desc: ["走進門市或透過數位看板、FamiPort、全家 App 完成選購付款。", "Shops in-store or via FamiPort and FamilyMart App smoothly.", "Vào cửa hàng hoặc dùng FamiPort, App để mua và thanh toán.", "Belanja di toko atau lewat FamiPort dan aplikasi.", "Bumibili sa tindahan o gamit ang FamiPort at App.", "เลือกซื้อและชำระเงินผ่านหน้าร้าน FamiPort และแอป"],
+        pts: [
+          ["接觸點：貨架、FamiPort、結帳櫃台、全家 App 支付。", "Touchpoints: Shelves, FamiPort, counter, App pay.", "Điểm chạm: Kệ hàng, FamiPort, quầy thu ngân.", "Titik sentuh: Rak, FamiPort, kasir, aplikasi.", "Touchpoints: Shelf, FamiPort, counter, App.", "จุดสัมผัส: ชั้นสินค้า FamiPort เคาน์เตอร์ แอป"],
+          ["目標：「輕鬆選購，一站滿足」，減少排隊與語言壓力。", "Goal: one-stop ease with shorter waits.", "Mục tiêu: mua gọn trong một lần, giảm chờ đợi.", "Tujuan: belanja praktis tanpa antre panjang.", "Layunin: mabilis at madaling pagbili.", "เป้าหมาย: ซื้อจบในที่เดียว ลดคิวและความกังวล"]
+        ]
+      },
+      {
+        key: "experience", tab: ["4. 體驗", "4. Experience", "4. Trải nghiệm", "4. Pengalaman", "4. Karanasan", "4. ประสบการณ์"],
+        title: ["第四階段：體驗（Experience）", "Stage 4: Experience", "Giai đoạn 4: Trải nghiệm", "Tahap 4: Pengalaman", "Yugto 4: Karanasan", "ขั้นที่ 4: ประสบการณ์"],
+        desc: ["享用加熱鮮食與咖啡補給，在舒適空間感受到品質與便利性。", "Enjoys fresh heated meals and comfortable seating on a busy day.", "Thưởng thức đồ ăn nóng hổi, cà phê và không gian tiện nghi.", "Menikmati makanan hangat dan area duduk yang nyaman.", "Nag-eenjoy sa mainit na pagkain at komportableng upuan.", "อิ่มอร่อยกับอาหารอุ่นร้อนและพื้นที่นั่งพักสบาย"],
+        pts: [
+          ["接觸點：加熱鮮食包裝、門市用餐座位、會員 App。", "Touchpoints: Heated meals, seating, loyalty App.", "Điểm chạm: Hộp cơm nóng, ghế ngồi, App hội viên.", "Titik sentuh: Kemasan hangat, kursi, App.", "Touchpoints: Mainit na pagkain, upuan, App.", "จุดสัมผัส: บรรจุภัณฑ์ ที่นั่ง และแอปสมาชิก"]
+        ]
+      },
+      {
+        key: "advocacy", tab: ["5. 擁護", "5. Advocacy", "5. Ủng hộ", "5. Advokasi", "5. Pagtataguyod", "5. บอกต่อ"],
+        title: ["第五階段：擁護（Advocacy）", "Stage 5: Advocacy", "Giai đoạn 5: Ủng hộ", "Tahap 5: Advokasi", "Yugto 5: Pagbabahagi", "ขั้นที่ 5: การบอกต่อ"],
+        desc: ["滿意後主動在 Instagram 分享並標記官方帳號，形成口碑擴散。", "Shares positive finds on Instagram and Google Maps reviews.", "Chia sẻ trải nghiệm trên Instagram và đánh giá tốt.", "Membagikan ulasan positif di Instagram & Google Maps.", "Nagbabahagi ng magandang karanasan sa Instagram.", "แชร์ความประทับใจบน Instagram และรีวิว Google Maps"],
+        pts: [
+          ["延伸標籤：#MyFamiFinds_Global 促進跨文化社群交流。", "UGC hashtag: #MyFamiFinds_Global builds community.", "Hashtag: #MyFamiFinds_Global lan tỏa cộng đồng.", "Tagar: #MyFamiFinds_Global membangun komunitas.", "Hashtag: #MyFamiFinds_Global para sa komunidad.", "แท็กกิจกรรม: #MyFamiFinds_Global สร้างชุมชน"]
+        ]
+      }
+    ];
+
+    const modulesData = [
+      {
+        key: "guide", badgeCls: "green",
+        badge: ["模組 01｜操作導引", "Module 01 | Guide", "Mô-đun 01 | Hướng dẫn", "Modul 01 | Panduan", "Module 01 | Gabay", "โมดูล 01 | คู่มือ"],
+        title: "FamiGuide",
+        stat: ["缺乏非中文指引與促銷理解門檻", "Language & promo clarity", "Khó hiểu khuyến mãi & in ấn", "Bahasa & info promo", "Kulang sa gabay at promo", "ขาดคู่มือและคำอธิบายโปรฯ"],
+        desc: ["提供多語介面、圖像化步驟教學（含 FamiPort 雲端列印指引）、促銷說明與即時翻譯。", "Multilingual UI, FamiPort cloud-print visual steps, promo summaries & live translation.", "Giao diện đa ngữ, hướng dẫn in FamiPort, giải thích khuyến mãi & dịch nhanh.", "UI multibahasa, panduan cetak FamiPort, ringkasan promo & terjemahan.", "Multilingual UI, gabay sa FamiPort, paliwanag ng promo at pagsasalin.", "อินเทอร์เฟซหลายภาษา คู่มือพิมพ์ FamiPort และแปลภาษาทันที"],
+        btn: ["查看 4 步驟列印導引 →", "See 4-step guide →", "Xem 4 bước in ấn →", "Lihat 4 langkah →", "Tingnan ang 4 hakbang →", "ดู 4 ขั้นตอน →"],
+        modalTitle: ["多語智慧服務指南｜4 步驟雲端列印", "FamiGuide | 4-Step Cloud Printing", "FamiGuide | 4 bước in đám mây", "FamiGuide | 4 Langkah Cetak", "FamiGuide | 4 Hakbang sa Print", "FamiGuide | 4 ขั้นตอนการพิมพ์"],
+        pts: [
+          ["1. 掃描 FamiPort 旁 QR Code 上傳文件。", "1. Scan QR beside FamiPort to upload.", "1. Quét QR cạnh máy FamiPort để tải tệp.", "1. Pindai QR dekat FamiPort untuk unggah.", "1. I-scan ang QR para mag-upload.", "1. สแกน QR ข้างตู้เพื่ออัปโหลดไฟล์"],
+          ["2. 取得專屬列印編號或 QR Code。", "2. Get a print code or QR.", "2. Nhận mã số in hoặc QR.", "2. Dapatkan kode cetak / QR.", "2. Kunin ang print code o QR.", "2. รับรหัสพิมพ์หรือ QR Code"],
+          ["3. 在機台依圖示選擇雲端列印與黑白／彩色。", "3. Select print options visually.", "3. Chọn in đen trắng / màu theo hình.", "3. Pilih cetak sesuai panduan.", "3. Piliin ang print settings.", "3. เลือกขาวดำ/สีตามภาพหน้าจอ"],
+          ["4. 列印繳費單付款並取件完成。", "4. Print receipt, pay, and collect.", "4. In phiếu, thanh toán và nhận tài liệu.", "4. Cetak struk, bayar, ambil.", "4. Magbayad at kunin ang kopya.", "4. จ่ายเงินที่เคาน์เตอร์และรับเอกสาร"]
+        ]
+      },
+      {
+        key: "compass", badgeCls: "",
+        badge: ["模組 02｜飲食與庫存", "Module 02 | Diet & Stock", "Mô-đun 02 | Tồn kho", "Modul 02 | Stok", "Module 02 | Stock", "โมดูล 02 | สต็อก"],
+        title: "FamiFood Compass",
+        stat: ["21.2% 受訪者反映缺貨與標示不清", "21.2% cite stock & labels", "21,2% thiếu hàng & nhãn", "21,2% stok & label", "21.2% stock at label", "21.2% สินค้าหมด/ฉลากไม่ชัด"],
+        desc: ["結合條碼查詢與飲食篩選（過敏原、素食、清真 Halal、營養），並提供跨門市即時庫存查詢。", "Filters allergens, vegan, Halal & nutrition while checking real-time stock nearby.", "Lọc dị ứng, chay, Halal và kiểm tra tồn kho cửa hàng lân cận.", "Filter alergen, vegan, Halal, dan cek stok toko terdekat.", "Suriin ang allergen, vegan, Halal, at real-time stock.", "กรองภูมิแพ้ มังสวิรัติ ฮาลาล และเช็กสต็อกสาขาใกล้เคียง"],
+        btn: ["查看核心功能細節 →", "See module details →", "Xem chi tiết →", "Lihat detail →", "Tingnan ang detalye →", "ดูรายละเอียด →"],
+        modalTitle: ["飲食資訊篩選與即時庫存查詢", "Dietary Filter & Real-Time Inventory", "Lọc thực phẩm & tồn kho thực tế", "Filter Diet & Cek Stok Langsung", "Dietary Filter & Stock Check", "กรองข้อมูลอาหารและเช็กสต็อก"],
+        pts: [
+          ["清楚呈現過敏原、素食、清真（Halal）與營養成分。", "Displays allergens, vegan, Halal & nutrition facts.", "Hiển thị dị ứng, chay, Halal & dinh dưỡng.", "Tampilkan alergen, vegan, Halal & nutrisi.", "Ipinapakita ang allergen, vegan, Halal.", "แสดงสารก่อภูมิแพ้ วีแกน ฮาลาล และโภชนาการ"],
+          ["即時查詢附近門市現貨並導航，避免白跑一趟。", "Finds nearby branches with stock to avoid wasted trips.", "Tìm chi nhánh còn hàng gần nhất để không mất công.", "Cari cabang terdekat yang masih ada stok.", "Maghanap ng tindahang may stock.", "ค้นหาสาขาที่มีของพร้อมนำทาง"]
+        ]
+      },
+      {
+        key: "flow", badgeCls: "teal",
+        badge: ["模組 03｜分流與結帳", "Module 03 | Checkout", "Mô-đun 03 | Thanh toán", "Modul 03 | Antrean", "Module 03 | Checkout", "โมดูล 03 | ชำระเงิน"],
+        title: "FamiFlow",
+        stat: ["27.3% 受訪者反映結帳排隊過久", "27.3% cite long queues", "27,3% xếp hàng lâu", "27,3% antrean lama", "27.3% matagal na pila", "27.3% คิวชำระเงินยาว"],
+        desc: ["導入 Scan & Go 行動快結帳、線上預訂快取，以及咖啡機／事務機／寄取貨機台指引。", "Introduces Scan & Go, pre-order pickup, and interactive kiosk guides.", "Áp dụng Scan & Go, đặt trước và hướng dẫn dùng máy tự động.", "Scan & Go, pesan ambil cepat, dan panduan mesin mandiri.", "Scan & Go, pre-order pickup, at gabay sa mga makina.", "Scan & Go สั่งล่วงหน้ารับไว และคู่มือใช้งานตู้บริการ"],
+        btn: ["查看分流設計細節 →", "See flow details →", "Xem chi tiết →", "Lihat detail →", "Tingnan ang detalye →", "ดูรายละเอียด →"],
+        modalTitle: ["行動快結帳與自助機台互動指引", "Scan & Go & Self-Service Guides", "Scan & Go & hướng dẫn máy tự phục vụ", "Scan & Go & Panduan Mandiri", "Scan & Go at Kiosk Guide", "Scan & Go และคู่มือเครื่องอัตโนมัติ"],
+        pts: [
+          ["尖峰時段透過 Scan & Go 分流櫃台人潮。", "Scan & Go reduces peak-hour register queues.", "Scan & Go giúp giảm ùn tắc giờ cao điểm.", "Scan & Go mengurai antrean jam sibuk.", "Pinapabilis ng Scan & Go ang bayaran.", "Scan & Go ช่วยลดคิวช่วงเวลาเร่งด่วน"],
+          ["降低店員頻繁離開櫃台協助機台的負擔。", "Minimizes staff stepping away from the register.", "Giảm nhân viên phải rời quầy hỗ trợ máy.", "Mengurangi staf meninggalkan kasir.", "Nabawasan ang pag-alis ng staff sa counter.", "ลดภาระพนักงานต้องเดินออกจากเคาน์เตอร์"]
+        ]
+      }
+    ];
+
+    const chapters = [
+      [["一、問題背景與動機", "1. Background & Motivation", "1. Bối cảnh & Động lực", "1. Latar Belakang & Motivasi", "1. Kaligiran at Layunin", "1. ที่มาและแรงจูงใจ"], ["從外籍學生與移工日常不便出發，呼應 One-Forty 移工友善服務與 2026 溝通友善墊板 2.0。", "From everyday expat hurdles, building on One-Forty & Board 2.0.", "Từ khó khăn thực tế và hợp tác One-Forty (Bảng giao tiếp 2.0).", "Dari kendala harian serta program One-Forty & Papan 2.0.", "Mula sa hamon ng dayuhan at One-Forty Board 2.0.", "จากอุปสรรคประจำวัน ต่อยอดจาก One-Forty และแผ่นสื่อสาร 2.0"]],
+      [["二、目標使用者分析", "2. Target User Analysis", "2. Phân tích người dùng", "2. Analisis Pengguna", "2. Pagsusuri ng User", "2. วิเคราะห์ผู้ใช้"], ["整理 10 位元智大學學生訪談洞察，界定移工、國際學生與在地使用者需求。", "10 YZU interviews defining migrant worker, international & local needs.", "Phỏng vấn 10 SV YZU xác định nhu cầu từng nhóm.", "10 wawancara YZU untuk pekerja migran, mhs asing & lokal.", "10 panayam sa YZU para sa iba't ibang user.", "สัมภาษณ์ นศ. YZU 10 คนแบ่งตามกลุ่มเป้าหมาย"]],
+      [["三、核心創新概念", "3. Core Innovation Concept", "3. Ý tưởng cốt lõi", "3. Konsep Inovasi Inti", "3. Pangunahing Konsepto", "3. แนวคิดหลัก"], ["以「一站，連結全世界」為核心，展開跨文化服務、文化連結與生活據點三大維度。", "Three pillars: Cross-Cultural Service, Cultural Link & Life Hub.", "3 trụ cột: Dịch vụ đa ngữ, Kết nối văn hóa & Điểm sống.", "3 pilar: Layanan Lintas Budaya, Koneksi & Hub Hidup.", "3 haligi: Serbisyo, Kultura, at Life Hub.", "3 เสาหลัก: บริการข้ามวัฒนธรรม เชื่อมโยง และจุดใช้ชีวิต"]],
+      [["四、服務流程與空間規劃", "4. Service Flow & Space Plan", "4. Quy trình & Không gian", "4. Alur & Tata Ruang", "4. Daloy at Espasyo", "4. ขั้นตอนและผังพื้นที่"], ["設計五階段動線、五大功能分區及小型／一般型／大型校園店三種彈性配置。", "5-step journey, 5 functional zones & 3 modular store sizes.", "5 bước, 5 khu chức năng & 3 mô hình cửa hàng.", "5 tahap, 5 zona & 3 tipe toko modular.", "5 yugto, 5 zona at 3 modular na laki.", "5 ขั้นตอน 5 โซน และร้าน 3 ขนาด"]],
+      [["五、商業模式與營運規劃", "5. Business Model & Operations", "5. Mô hình kinh doanh", "5. Model Bisnis", "5. Modelo ng Negosyo", "5. โมเดลธุรกิจ"], ["建立「需求 → 使用 → 消費 → 回訪」循環，採先試辦、再優化、最後擴大模式。", "Need → Use → Buy → Revisit loop with pilot-to-scale rollout.", "Chu trình khép kín, thí điểm trước khi mở rộng.", "Siklus kebutuhan hingga kunjungan ulang dengan uji coba bertahap.", "Ikot mula pangangailangan hanggang pagbalik.", "วงจรธุรกิจและแผนทดลองก่อนขยายสาขา"]],
+      [["六、社會影響與永續價值", "6. Social Impact & ESG", "6. Tác động xã hội & ESG", "6. Dampak Sosial & ESG", "6. Epekto sa Lipunan", "6. ผลกระทบทางสังคมและ ESG"], ["兼顧移工歸屬感、社區文化交流與模組化永續營運成本控管。", "Balances belonging, cultural exchange & sustainable cost control.", "Cân bằng sự gắn kết, giao lưu và chi phí bền vững.", "Menyeimbangkan rasa diterima, budaya & biaya berkelanjutan.", "Balanse ang kultura, ugnayan at gastos.", "สมดุลความรู้สึกเป็นส่วนหนึ่งและการคุมต้นทุน"]],
+      [["七、視覺示意與情境展示", "7. Visual Mockups", "7. Hình ảnh minh họa", "7. Visualisasi Konsep", "7. Visual Mockups", "7. ภาพจำลองแนวคิด"], ["展示 Culture Market 貨架結帳螢幕與多語 KIOSK 情境圖。", "Showcases Culture Market, bilingual & multilingual kiosk.", "Minh họa kệ Culture Market, song ngữ & KIOSK.", "Menampilkan Culture Market,dwibahasa & KIOSK.", "Ipinapakita ang Market,at KIOSK.", "ภาพจำลอง Culture Market จอ และตู้ KIOSK"]],
+      [["八、結論", "8. Conclusion", "8. Kết luận", "8. Kesimpulan", "8. Konklusyon", "8. บทสรุป"], ["將便利商店升級為兼顧 ESG／DEI 與商業可行性的共融生活節點。", "Upgrades convenience stores into viable ESG/DEI community hubs.", "Nâng cấp cửa hàng tiện lợi thành điểm kết nối DEI/ESG.", "Menjadikan toko serba ada pusat inklusif ESG/DEI.", "Ginagawang sentrong ESG/DEI ang tindahan.", "ยกระดับร้านสะดวกซื้อสู่ศูนย์รวม ESG/DEI"]],
+      [["九、參考資料", "9. References", "9. Tài liệu tham khảo", "9. Referensi", "9. Mga Sanggunian", "9. เอกสารอ้างอิง"], ["彙整全家 ESG、One-Forty 合作新聞、中央社與溝通友善墊板 2.0 來源。", "Compiles FamilyMart ESG, One-Forty, CNA & Board 2.0 sources.", "Tổng hợp nguồn ESG, One-Forty, CNA và Bảng 2.0.", "Kumpulan sumber ESG, One-Forty, CNA & Papan 2.0.", "Mga sanggunian mula sa ESG, One-Forty at CNA.", "รวมแหล่งข้อมูล ESG, One-Forty, CNA และแผ่นสื่อสาร 2.0"]]
+    ];
+
+    /* =================================================
+       D. 渲染函式（全部隨 currentLang 即時重繪）
+       ================================================= */
+    function renderStaticUI() {
+      document.documentElement.lang = HTML_LANG[currentLang];
+      document.title = tr(UI.docTitle);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (UI[key]) el.textContent = tr(UI[key]);
+      });
+      document.getElementById("langSelect").value = currentLang;
+      document.querySelectorAll("[data-lang-pick]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.langPick === currentLang);
+      });
+    }
+
+    function renderNews() {
+      document.getElementById("newsFilter").innerHTML = newsFilters.map((f) => `
+        <button type="button" class="tab-btn ${f.id === currentNewsFilter ? "active" : ""}" data-filter="${f.id}">${tr(f.lbl)}</button>
+      `).join("");
+
+      const list = currentNewsFilter === "all" ? newsData : newsData.filter((n) => n.filter === currentNewsFilter);
+      document.getElementById("newsBody").innerHTML = list.map((item) => `
+        <tr class="news-row" data-news-id="${item.id}">
+          <td><strong>${item.week}</strong></td>
+          <td><span class="badge ${item.badge}">${tr(item.label)}</span></td>
+          <td><span class="news-title-link">${tr(item.title)}</span></td>
+          <td style="color: var(--fm-muted);">${tr(item.meta)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderZones() {
+      document.getElementById("zoneStepper").innerHTML = zonesData.map((z) => `
+        <button type="button" class="zone-btn ${z.key === currentZone ? "active" : ""}" data-zone="${z.key}">
+          <small>${tr(z.step)}</small>
+          <strong>${tr(z.name)}</strong>
+          <span>${tr(z.short)}</span>
+        </button>
+      `).join("");
+
+      const zone = zonesData.find((z) => z.key === currentZone);
+      document.getElementById("zonePanel").innerHTML = `
+        <h3>${tr(zone.title)}</h3>
+        <p>${tr(zone.desc)}</p>
+        <div class="chip-list">${zone.tags.map((t) => `<span class="chip">${tr(t)}</span>`).join("")}</div>
+        <p style="margin-top: 12px; font-size: 0.9rem; color: var(--fm-green-dark);"><strong>${tr(UI.painLabel)}</strong>${tr(zone.pain)}</p>
+      `;
+    }
+
+    function renderStore() {
+      document.getElementById("storeTabs").innerHTML = Object.keys(storeTabLabels).map((k) => `
+        <button type="button" class="tab-btn ${k === currentStore ? "active" : ""}" data-store="${k}">${tr(storeTabLabels[k])}</button>
+      `).join("");
+
+      const data = storeFormats[currentStore];
+      const icons = { on: "✓", opt: "＋", off: "○" };
+      document.getElementById("storePanel").innerHTML = `
+        <h3>${tr(data.title)}</h3>
+        <p style="color: var(--fm-muted); font-size: 0.92rem;">${tr(data.desc)}</p>
+        <div class="module-matrix">
+          ${data.mods.map((m) => `
+            <div class="module-cell ${m[0]}">
+              <strong>${icons[m[0]]} ${tr(m.slice(1))}</strong>
+              <span>${tr(statusNote[m[0]])}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    const cart = { p1: 1, p2: 1 };
+    let receiptShown = false;
+
+    function renderPosCatalog() {
+      document.getElementById("posFilter").innerHTML = posCats.map((c) => `
+        <button type="button" class="tab-btn ${c.id === currentPosCat ? "active" : ""}" data-cat="${c.id}">${tr(c.lbl)}</button>
+      `).join("");
+
+      const list = currentPosCat === "all" ? posProducts : posProducts.filter((p) => p.cats.includes(currentPosCat));
+      document.getElementById("posCatalog").innerHTML = list.map((p) => {
+        const secondary = currentLang === "zh" ? p.names[1] : p.names[0];
+        return `
+          <article class="prod-card">
+            <div class="prod-top">
+              <div>
+                <div class="prod-name">${tr(p.names)}</div>
+                <div class="prod-sub">${secondary}</div>
+              </div>
+              <div class="prod-price">NT$${p.price}</div>
+            </div>
+            <div class="diet-tags">
+              ${p.tags.map((t) => `<span class="diet-tag ${t.cls}">${tr(t.lbl)}</span>`).join("")}
+            </div>
+            <div class="prod-actions">
+              <button type="button" class="btn-info" data-prod-info="${p.id}">${tr(UI.btnInfo)}</button>
+              <button type="button" class="btn-add" data-prod-add="${p.id}">${tr(UI.btnAdd)}</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPosScreen() {
+      document.getElementById("posLangSelect").value = currentPosLang;
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+      let total = 0;
+
+      if (entries.length === 0) {
+        document.getElementById("posCartBody").innerHTML =
+          `<p style="color:#9EB3A7; font-size:0.86rem; padding:12px 0;">${trBy(posUI.empty, currentPosLang)}</p>`;
+      } else {
+        document.getElementById("posCartBody").innerHTML = entries.map(([id, qty]) => {
+          const item = posProducts.find((p) => p.id === id);
+          total += item.price * qty;
+          const secondary = currentPosLang === "zh" ? item.names[1] : item.names[0];
+          return `
+            <div class="pos-item">
+              <div class="pos-item-name">
+                <strong>${trBy(item.names, currentPosLang)}</strong>
+                <small>${secondary} · NT$${item.price}</small>
+              </div>
+              <div class="qty-ctrl">
+                <button type="button" class="qty-btn" data-qty-id="${id}" data-qty-delta="-1">-</button>
+                <span>${qty}</span>
+                <button type="button" class="qty-btn" data-qty-id="${id}" data-qty-delta="1">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("posTotalLabel").textContent = trBy(posUI.total, currentPosLang);
+      document.getElementById("posTotalAmount").textContent = `NT$ ${total}`;
+      document.getElementById("posCheckoutBtn").textContent = trBy(posUI.btnPay, currentPosLang);
+      document.getElementById("posClearBtn").textContent = trBy(posUI.btnClear, currentPosLang);
+
+      const receipt = document.getElementById("posReceipt");
+      if (receiptShown && total > 0) {
+        receipt.textContent = `${trBy(posUI.paid, currentPosLang)} (${trBy(posUI.total, currentPosLang)}: NT$ ${total})`;
+        receipt.classList.add("show");
+      } else {
+        receipt.classList.remove("show");
+      }
+    }
+
+    function renderResearch() {
+      document.getElementById("personaGrid").innerHTML = personas.map((p) => `
+        <article class="card persona-card">
+          <span class="badge ${p.badgeCls}">${tr(p.badge)}</span>
+          <h3>${p.name}</h3>
+          <ul>${p.items.map((it) => `<li>${tr(it)}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+
+      document.getElementById("interviewBody").innerHTML = interviews.map((r) => `
+        <tr>
+          <td><strong>${r[0]}</strong></td>
+          <td>${tr(r[1])}</td>
+          <td>${tr(r[2])}</td>
+          <td>${tr(r[3])}</td>
+          <td>${r[4] ? tr(UI.yes) : tr(UI.no)}</td>
+          <td>${r[5] ? tr(UI.yes) : tr(UI.no)}</td>
+          <td>${tr(r[6])}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderJourney() {
+      document.getElementById("journeyTabs").innerHTML = journeyStages.map((s) => `
+        <button type="button" class="tab-btn ${s.key === currentJourney ? "active" : ""}" data-stage="${s.key}">${tr(s.tab)}</button>
+      `).join("");
+      const stage = journeyStages.find((s) => s.key === currentJourney);
+      document.getElementById("journeyPanel").innerHTML = `
+        <h3>${tr(stage.title)}</h3>
+        <p>${tr(stage.desc)}</p>
+        <ul>${stage.pts.map((p) => `<li>${tr(p)}</li>`).join("")}</ul>
+      `;
+    }
+
+    function renderModules() {
+      document.getElementById("moduleGrid").innerHTML = modulesData.map((m) => `
+        <article class="card module-card">
+          <span class="badge ${m.badgeCls}">${tr(m.badge)}</span>
+          <h3>${m.title}</h3>
+          <span class="pain-stat">${tr(m.stat)}</span>
+          <p>${tr(m.desc)}</p>
+          <button type="button" data-modal-key="${m.key}">${tr(m.btn)}</button>
+        </article>
+      `).join("");
+    }
+
+    function renderChapters() {
+      document.getElementById("chapterList").innerHTML = chapters.map(([title, body], idx) => `
+        <div class="acc-item ${idx === 0 ? "open" : ""}">
+          <button type="button" class="acc-head">
+            <span>${tr(title)}</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body">${tr(body)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderStaticUI();
+      renderNews();
+      renderZones();
+      renderStore();
+      renderPosCatalog();
+      renderPosScreen();
+      renderResearch();
+      renderJourney();
+      renderModules();
+      renderChapters();
+    }
+
+    // 統一語言切換函式（同步全站＋POS 螢幕）
+    function applyLanguage(lang, savePreference = false) {
+      if (!LANGS.includes(lang)) lang = "zh";
+      currentLang = lang;
+      currentPosLang = lang; // 讓 POS 螢幕跟著全站語言一起切換
+      if (savePreference) {
+        try { localStorage.setItem("portal_saved_lang", lang); } catch (_) {}
+      }
+      renderAll();
+    }
+
+    /* =================================================
+       E. 彈窗與互動事件
+       ================================================= */
+    const welcomeModal = document.getElementById("langWelcomeModal");
+    const detailModal = document.getElementById("detailModal");
+    const rememberChk = document.getElementById("rememberLangChk");
+
+    function openModal({ tag, title, desc, points }) {
+      document.getElementById("modalTag").textContent = tag;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalPoints").innerHTML = points.map((p) => `<li>${p}</li>`).join("");
+      detailModal.classList.add("open");
+    }
+
+    // 進站語言視窗互動
+    document.getElementById("langCardGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lang-pick]");
+      if (!btn) return;
+      const chosen = btn.dataset.langPick;
+      if (rememberChk.checked) {
+        applyLanguage(chosen, true);
+      } else {
+        try { localStorage.removeItem("portal_saved_lang"); } catch (_) {}
+        applyLanguage(chosen, false);
+      }
+      welcomeModal.classList.remove("open");
+    });
+
+    document.getElementById("openLangModalBtn").addEventListener("click", () => {
+      welcomeModal.classList.add("open");
+    });
+    document.getElementById("langWelcomeClose").addEventListener("click", () => welcomeModal.classList.remove("open"));
+    welcomeModal.addEventListener("click", (e) => { if (e.target === welcomeModal) welcomeModal.classList.remove("open"); });
+
+    // 頂部下拉選單切換
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      applyLanguage(e.target.value, rememberChk.checked);
+    });
+
+    // 詳情彈窗關閉
+    document.getElementById("modalClose").addEventListener("click", () => detailModal.classList.remove("open"));
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        detailModal.classList.remove("open");
+        welcomeModal.classList.remove("open");
+      }
+    });
+
+    // 學期公告篩選與點擊列
+    document.getElementById("newsFilter").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      currentNewsFilter = btn.dataset.filter;
+      renderNews();
+    });
+    document.getElementById("newsBody").addEventListener("click", (e) => {
+      const row = e.target.closest(".news-row");
+      if (!row) return;
+      const item = newsData.find((n) => n.id === row.dataset.newsId);
+      if (item) openModal({
+        tag: `${item.week}｜${tr(item.label)}`,
+        title: tr(item.title),
+        desc: tr(item.desc),
+        points: item.points.map((p) => tr(p))
+      });
+    });
+
+    // 空間與店型切換
+    document.getElementById("zoneStepper").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-zone]");
+      if (btn) { currentZone = btn.dataset.zone; renderZones(); }
+    });
+    document.getElementById("storeTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-store]");
+      if (btn) { currentStore = btn.dataset.store; renderStore(); }
+    });
+
+    // POS 互動
+    document.getElementById("posFilter").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (btn) { currentPosCat = btn.dataset.cat; renderPosCatalog(); }
+    });
+    document.getElementById("posCatalog").addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-prod-add]");
+      if (addBtn) {
+        const id = addBtn.dataset.prodAdd;
+        cart[id] = (cart[id] || 0) + 1;
+        receiptShown = false;
+        renderPosScreen();
+        return;
+      }
+      const infoBtn = e.target.closest("[data-prod-info]");
+      if (infoBtn) {
+        const item = posProducts.find((p) => p.id === infoBtn.dataset.prodInfo);
+        openModal({
+          tag: tr(UI.infoModalTag),
+          title: `${tr(item.names)} (${item.names[1]})`,
+          desc: tr(item.desc),
+          points: item.pts.map((pt) => tr(pt))
+        });
+      }
+    });
+    document.getElementById("posCartBody").addEventListener("click", (e) => {
+      const btn = e.target.closest(".qty-btn");
+      if (!btn) return;
+      const id = btn.dataset.qtyId;
+      const next = (cart[id] || 0) + Number(btn.dataset.qtyDelta);
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      receiptShown = false;
+      renderPosScreen();
+    });
+    document.getElementById("posLangSelect").addEventListener("change", (e) => {
+      currentPosLang = e.target.value;
+      renderPosScreen();
+    });
+    document.getElementById("posCheckoutBtn").addEventListener("click", () => {
+      if (Object.values(cart).some((q) => q > 0)) {
+        receiptShown = true;
+        renderPosScreen();
+      }
+    });
+    document.getElementById("posClearBtn").addEventListener("click", () => {
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      receiptShown = false;
+      renderPosScreen();
+    });
+
+    // 顧客旅程、W11 子模組與 9 章手風琴
+    document.getElementById("journeyTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-stage]");
+      if (btn) { currentJourney = btn.dataset.stage; renderJourney(); }
+    });
+    document.getElementById("moduleGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-modal-key]");
+      if (!btn) return;
+      const m = modulesData.find((x) => x.key === btn.dataset.modalKey);
+      if (m) openModal({
+        tag: tr(m.badge),
+        title: `${m.title}｜${tr(m.modalTitle)}`,
+        desc: tr(m.desc),
+        points: m.pts.map((p) => tr(p))
+      });
+    });
+    document.getElementById("chapterList").addEventListener("click", (e) => {
+      const head = e.target.closest(".acc-head");
+      if (head) head.parentElement.classList.toggle("open");
+    });
+
+    // 手機選單
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("nav-open"));
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") navLinks.classList.remove("nav-open");
+    });
+
+    /* =================================================
+       F. 初次載入（若有記住語言就直接套用並關閉彈窗）
+       ================================================= */
+    let savedLang = null;
+    try { savedLang = localStorage.getItem("portal_saved_lang"); } catch (_) {}
+
+    if (savedLang && LANGS.includes(savedLang)) {
+      rememberChk.checked = true;
+      applyLanguage(savedLang, false);
+      welcomeModal.classList.remove("open");
+    } else {
+      renderAll();
+    }
+  </script>
+</body>
+</html>
